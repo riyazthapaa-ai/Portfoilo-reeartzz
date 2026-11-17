@@ -27,7 +27,7 @@ function sCost(ctx, t) {
     kicker(ctx, 'Demo estimate', t, S(17));
     const up = A(t, S(18) - 0.2, 0.8, E.inOut);
     at(ctx, W / 2, lerp(500, 330, up), lerp(1, 0.72, up), () => costEq(ctx, 0, 0, t, WT(17, 'six'), WT(17, '30'), WT(17, 'approximately')));
-    withA(ctx, (1 - up) * A(t, WT(17, 'revised'), 0.5), () => txt(ctx, 'Based on the revised pricing figure used for this demonstration', W / 2, 760, { size: 28, weight: 500, fam: BODY, color: C.faint, align: 'center' }));
+    withA(ctx, (1 - up) * A(t, S(17) + 0.4, 0.5), () => txt(ctx, 'Pricing used for this demonstration · same rate at every resolution', W / 2, 760, { size: 28, weight: 500, fam: BODY, color: C.faint, align: 'center' }));
     // polished treatment, assembled automatically
     const pk = A(t, S(18), 0.6, E.expo);
     withA(ctx, pk, () => {
