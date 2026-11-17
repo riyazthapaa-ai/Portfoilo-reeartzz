@@ -16,7 +16,7 @@ function sRecap(ctx, t) {
     const nodes = [['Source + brief', 55, 'source'], ['First version', 55, 'initial'], ['Motion graphics', 55, 'refined'], ['Canvas layout', 56, 'layout'],
       ['Timeline timing', 56, 'timing'], ['Agent change', 56, 'agent'], ['Filters + transitions', 56, 'polished'], ['Native 4K export', 57, 'export']];
     const x0 = 180, dx = (1740 - 180) / 7, y = 520;
-    ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fillRect(x0, y - 3, 1560, 6);
+    ctx.fillStyle = 'rgba(23,21,28,0.08)'; ctx.fillRect(x0, y - 3, 1560, 6);
     let last = -1; nodes.forEach(([, i, w], j) => { if (t >= WT(i, w) - 0.1) last = j; });
     if (last >= 0) {
       const lt = WT(nodes[last][1], nodes[last][2]) - 0.1, k = A(t, lt, 0.5, E.inOut);
@@ -25,10 +25,10 @@ function sRecap(ctx, t) {
     }
     nodes.forEach(([s, i, w], j) => {
       const k = A(t, WT(i, w) - 0.1, 0.5, E.back), x = x0 + j * dx;
-      ctx.beginPath(); ctx.arc(x, y, 30, 0, 7); ctx.fillStyle = '#1a1a28'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); ctx.arc(x, y, 30, 0, 7); ctx.fillStyle = '#ece8e1'; ctx.fill(); ctx.strokeStyle = 'rgba(23,21,28,0.15)'; ctx.lineWidth = 2; ctx.stroke();
       if (k > 0) at(ctx, x, y, k, () => {
         ctx.beginPath(); ctx.arc(0, 0, 30, 0, 7); ctx.fillStyle = [C.violet, C.violet, C.cyan, C.cyan, C.amber, C.pink, C.pink, C.lime][j]; ctx.fill();
-        txt(ctx, String(j + 1), 0, 9, { size: 24, weight: 800, fam: BODY, color: '#0b0b12', align: 'center' });
+        txt(ctx, String(j + 1), 0, 9, { size: 24, weight: 800, fam: BODY, color: '#ffffff', align: 'center' });
       });
       withA(ctx, clamp(k), () => {
         const parts = s.split(' '); const a1 = parts.slice(0, Math.ceil(parts.length / 2)).join(' '), a2 = parts.slice(Math.ceil(parts.length / 2)).join(' ');
@@ -39,7 +39,7 @@ function sRecap(ctx, t) {
     const bk = A(t, WT(57, 'together'), 0.8, E.inOut);
     if (bk > 0) withA(ctx, bk, () => {
       ctx.strokeStyle = rgba(C.lime, 0.7); ctx.lineWidth = 3; rrect(ctx, 960 - 870 * bk, 340, 1740 * bk, 360, 40); ctx.stroke();
-      pill(ctx, 960, 780, 'One workflow', { size: 30, align: 'center', dot: C.lime, fill: 'rgba(200,255,60,0.12)', stroke: rgba(C.lime, 0.5) });
+      pill(ctx, 960, 780, 'One workflow', { size: 30, align: 'center', dot: C.lime, fill: 'rgba(20,160,110,0.12)', stroke: rgba(C.lime, 0.5) });
       fadeTxt(ctx, 'with export settings that control the final output', W / 2, 860, t, WT(57, 'export'), { align: 'center', size: 28 });
     });
   });
@@ -66,7 +66,7 @@ function sUses(ctx, t) {
     const k = A(t, WT(59, w) - 0.2, 0.8, E.expo); if (k <= 0) return;
     withA(ctx, k, () => {
       const y = 210 + (1 - k) * 50;
-      card(ctx, x, y, 780, 680, { fill: 'rgba(255,255,255,0.04)', stroke: rgba(col, 0.45), r: 30 });
+      card(ctx, x, y, 780, 680, { fill: 'rgba(23,21,28,0.04)', stroke: rgba(col, 0.45), r: 30 });
       ctx.beginPath(); ctx.arc(x + 80, y + 90, 36, 0, 7); ctx.fillStyle = rgba(col, 0.25); ctx.fill(); iSpark(ctx, x + 80, y + 90, 38, col);
       txt(ctx, title, x + 140, y + 106, { size: 50, weight: 900 });
       rows.forEach(([r, rw], j) => {
@@ -105,15 +105,15 @@ function sAlt(ctx, t) {
     txt(ctx, 'After Effects', 190, 370, { size: 58, weight: 900, color: C.amber });
     // control dial
     const a = -2.2 + 4.4 * (0.5 + 0.5 * Math.sin(t * 0.9));
-    ctx.beginPath(); ctx.arc(450, 600, 130, 0, 7); ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 16; ctx.stroke();
+    ctx.beginPath(); ctx.arc(450, 600, 130, 0, 7); ctx.strokeStyle = 'rgba(23,21,28,0.12)'; ctx.lineWidth = 16; ctx.stroke();
     ctx.beginPath(); ctx.arc(450, 600, 130, Math.PI * 0.75, Math.PI * 0.75 + Math.PI * 1.5 * 0.92); ctx.strokeStyle = C.amber; ctx.stroke();
-    at(ctx, 450, 600, 1, () => { ctx.fillStyle = '#1d1a14'; ctx.beginPath(); ctx.arc(0, 0, 90, 0, 7); ctx.fill(); ctx.fillStyle = C.amber; ctx.fillRect(-4, -84, 8, 40); }, a);
+    at(ctx, 450, 600, 1, () => { ctx.fillStyle = '#fbf3e6'; ctx.beginPath(); ctx.arc(0, 0, 90, 0, 7); ctx.fill(); ctx.fillStyle = C.amber; ctx.fillRect(-4, -84, 8, 40); }, a);
     fadeTxt(ctx, 'Deep manual control', 450, 810, t, WT(61, 'deep'), { align: 'center', size: 34, weight: 800, color: C.ink, fam: DISPLAY });
   });
   withA(ctx, A(t, WT(61, 'but'), 0.5), () => txt(ctx, 'vs', 880, 560, { size: 60, weight: 300, fam: BODY, color: C.faint, align: 'center' }));
   const rk = A(t, WT(61, 'combining') - 0.1, 0.8, E.expo);
   withA(ctx, rk, () => {
-    card(ctx, 1000, 220, 780, 640, { fill: 'rgba(47,224,255,0.05)', stroke: rgba(C.cyan, 0.4), r: 30 });
+    card(ctx, 1000, 220, 780, 640, { fill: 'rgba(217,70,143,0.05)', stroke: rgba(C.cyan, 0.4), r: 30 });
     txt(ctx, 'Combined approach', 1050, 300, { size: 26, weight: 600, fam: BODY, color: C.dim });
     [['AI instructions', 'ai'], ['Canvas editing', 'canvas'], ['Timeline adjustments', 'timeline'], ['High-res rendering', 'highresolution']].forEach(([s, w], i) => chip(ctx, s, 1050, 390 + i * 100, t, WT(61, w) - 0.1, { align: 'left', size: 32, col: C.cyan }));
   });
@@ -139,7 +139,7 @@ function sOutro(ctx, t) {
       const t0 = WT(63, w) - 0.1, k = A(t, t0, 0.6, E.expo); if (k <= 0) return;
       withA(ctx, k, () => {
         const y = 430 + i * 150 + (1 - k) * 20;
-        rrect(ctx, 360, y, 1200, 110, 24); ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fill(); ctx.strokeStyle = C.line; ctx.lineWidth = 2; ctx.stroke();
+        rrect(ctx, 360, y, 1200, 110, 24); ctx.fillStyle = 'rgba(23,21,28,0.05)'; ctx.fill(); ctx.strokeStyle = C.line; ctx.lineWidth = 2; ctx.stroke();
         txt(ctx, ['A', 'B', 'C'][i], 420, y + 72, { size: 38, weight: 900, fam: MONO, color: col });
         txt(ctx, s, 490, y + 70, { size: 40, weight: 800 });
         iSpark(ctx, 1490, y + 55, 34, rgba(col, 0.8));

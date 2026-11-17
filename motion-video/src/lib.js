@@ -1,9 +1,9 @@
 // Shared drawing toolkit for the motion graphics + footage pages.
 const W = 1920, H = 1080;
 const C = {
-  bg: '#07070d', ink: '#f4f4fb', dim: 'rgba(244,244,251,0.62)', faint: 'rgba(244,244,251,0.32)',
-  violet: '#8b5cff', cyan: '#2fe0ff', pink: '#ff4f9a', lime: '#c8ff3c', amber: '#ffb547', red: '#ff5a5a',
-  card: 'rgba(255,255,255,0.045)', line: 'rgba(255,255,255,0.11)',
+  bg: '#f5f2ec', ink: '#17151c', dim: 'rgba(23,21,28,0.62)', faint: 'rgba(23,21,28,0.38)',
+  violet: '#5b4bff', cyan: '#d9468f', pink: '#ef6a3d', lime: '#14a06e', amber: '#d98a1c', red: '#d64545',
+  card: 'rgba(23,21,28,0.04)', line: 'rgba(23,21,28,0.12)',
 };
 const DISPLAY = '"Inter Display", Inter, sans-serif', BODY = 'Inter, sans-serif', MONO = '"DejaVu Sans Mono", monospace';
 
@@ -77,8 +77,8 @@ function caret(t) { return Math.floor(t * 2.2) % 2 === 0; }
 
 function card(ctx, x, y, w, h, o = {}) {
   ctx.save();
-  if (o.shadow !== false) { ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = o.blur ?? 40; ctx.shadowOffsetY = 18; }
-  rrect(ctx, x, y, w, h, o.r ?? 22); ctx.fillStyle = o.fill || 'rgba(20,20,32,0.92)'; ctx.fill();
+  if (o.shadow !== false) { ctx.shadowColor = 'rgba(40,30,70,0.10)'; ctx.shadowBlur = o.blur ?? 40; ctx.shadowOffsetY = 14; }
+  rrect(ctx, x, y, w, h, o.r ?? 22); ctx.fillStyle = o.fill || '#ffffff'; ctx.fill();
   ctx.restore();
   rrect(ctx, x + 0.5, y + 0.5, w - 1, h - 1, o.r ?? 22); ctx.strokeStyle = o.stroke || C.line; ctx.lineWidth = o.lw || 1.5; ctx.stroke();
 }
@@ -87,8 +87,8 @@ function pill(ctx, x, y, label, o = {}) {
   const w = tw(ctx, label, size, o.weight || 600, BODY) + padX * 2 + (o.dot ? size * 0.9 : 0);
   const bx = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
   rrect(ctx, bx, y - h / 2, w, h, h / 2);
-  ctx.fillStyle = o.fill || 'rgba(255,255,255,0.07)'; ctx.fill();
-  ctx.strokeStyle = o.stroke || 'rgba(255,255,255,0.16)'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = o.fill || 'rgba(23,21,28,0.05)'; ctx.fill();
+  ctx.strokeStyle = o.stroke || 'rgba(23,21,28,0.14)'; ctx.lineWidth = 1.5; ctx.stroke();
   let tx = bx + padX;
   if (o.dot) { ctx.beginPath(); ctx.arc(tx + size * 0.25, y, size * 0.22, 0, 7); ctx.fillStyle = o.dot; ctx.fill(); tx += size * 0.9; }
   txt(ctx, label, tx, y + 1, { size, weight: o.weight || 600, fam: BODY, color: o.color || C.ink, base: 'middle' });

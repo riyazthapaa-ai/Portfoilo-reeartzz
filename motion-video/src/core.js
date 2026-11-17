@@ -12,17 +12,19 @@ const win = (t, a, b, din = 0.45, dout = 0.4) => env(t, a, b, din, dout);
 
 // ---------- background ----------
 let _dots = null, _vig = null;
+// light editorial background: warm paper, soft brand tints, faint ruled grid
 function bg(ctx, t) {
   ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
-  glow(ctx, 1450 + Math.sin(t * 0.13) * 260, 260 + Math.cos(t * 0.11) * 140, 980, C.violet, 0.2);
-  glow(ctx, 380 + Math.cos(t * 0.09) * 240, 900 + Math.sin(t * 0.07) * 60, 860, C.cyan, 0.09);
+  glow(ctx, 1500 + Math.sin(t * 0.13) * 220, 200 + Math.cos(t * 0.11) * 120, 900, C.violet, 0.07);
+  glow(ctx, 360 + Math.cos(t * 0.09) * 200, 920 + Math.sin(t * 0.07) * 60, 820, C.cyan, 0.05);
   if (!_dots) {
-    _dots = mkCanvas(W + 96, H + 96); const d = _dots.getContext('2d'); d.fillStyle = 'rgba(255,255,255,0.055)';
-    for (let x = 0; x < W + 96; x += 48) for (let y = 0; y < H + 96; y += 48) d.fillRect(x, y, 2, 2);
-    _vig = mkCanvas(); const v = _vig.getContext('2d'); const g = v.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 1.05);
-    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.7)'); v.fillStyle = g; v.fillRect(0, 0, W, H);
+    _dots = mkCanvas(W + 120, H + 120); const d = _dots.getContext('2d'); d.fillStyle = 'rgba(23,21,28,0.045)';
+    for (let x = 0; x < W + 120; x += 120) d.fillRect(x, 0, 1, H + 120);
+    for (let y = 0; y < H + 120; y += 120) d.fillRect(0, y, W + 120, 1);
+    _vig = mkCanvas(); const v = _vig.getContext('2d'); const g = v.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, H * 1.1);
+    g.addColorStop(0, 'rgba(90,70,40,0)'); g.addColorStop(1, 'rgba(90,70,40,0.10)'); v.fillStyle = g; v.fillRect(0, 0, W, H);
   }
-  ctx.drawImage(_dots, -((t * 6) % 48), -((t * 3) % 48));
+  ctx.drawImage(_dots, -((t * 4) % 120), -((t * 2) % 120));
 }
 function vignette(ctx) { ctx.drawImage(_vig, 0, 0); }
 
@@ -44,10 +46,10 @@ function hud(ctx, t) {
       txt(ctx, num, x - lw - 22, 66 - (1 - k) * 12, { size: 18, weight: 700, fam: MONO, color: C.lime, align: 'right', ls: 2 });
     });
     // progress bar with chapter ticks
-    ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fillRect(0, H - 4, W, 4);
+    ctx.fillStyle = 'rgba(23,21,28,0.08)'; ctx.fillRect(0, H - 4, W, 4);
     const pg = ctx.createLinearGradient(0, 0, W, 0); pg.addColorStop(0, C.violet); pg.addColorStop(1, C.cyan);
     ctx.fillStyle = pg; ctx.fillRect(0, H - 4, W * clamp(t / END), 4);
-    ctx.fillStyle = 'rgba(0,0,0,0.6)'; CHAPTERS.forEach(c => ctx.fillRect(W * c[0] / END - 1, H - 4, 3, 4));
+    ctx.fillStyle = C.bg; CHAPTERS.forEach(c => ctx.fillRect(W * c[0] / END - 1, H - 4, 3, 4));
   });
 }
 
@@ -78,7 +80,7 @@ function chip(ctx, label, x, y, t, t0, o = {}) {
     const tw0 = tw(ctx, label, size, 650, BODY), h = size * 2.1;
     w = tw0 + size * 2.9;
     const bx = o.align === 'left' ? 0 : -w / 2;
-    rrect(ctx, bx, -h / 2, w, h, h / 2); ctx.fillStyle = o.fill || 'rgba(255,255,255,0.06)'; ctx.fill();
+    rrect(ctx, bx, -h / 2, w, h, h / 2); ctx.fillStyle = o.fill || 'rgba(23,21,28,0.06)'; ctx.fill();
     ctx.strokeStyle = rgba(col, 0.45); ctx.lineWidth = 2; ctx.stroke();
     ctx.beginPath(); ctx.arc(bx + size * 1.05, 0, size * 0.62, 0, 7); ctx.fillStyle = rgba(col, 0.18); ctx.fill();
     if (bad) iCross(ctx, bx + size * 1.05, 0, size * 0.7, col); else iCheck(ctx, bx + size * 1.05, 0, size * 0.8, col, A(t, t0 + 0.15, 0.4));
@@ -88,10 +90,10 @@ function chip(ctx, label, x, y, t, t0, o = {}) {
   return w;
 }
 function appWindow(ctx, x, y, w, h, tab, o = {}) {
-  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 70; ctx.shadowOffsetY = 30;
-  rrect(ctx, x, y, w, h, 20); ctx.fillStyle = '#10101a'; ctx.fill(); ctx.restore();
-  rrect(ctx, x + 0.5, y + 0.5, w - 1, h - 1, 20); ctx.strokeStyle = 'rgba(255,255,255,0.1)'; ctx.lineWidth = 1.5; ctx.stroke();
-  ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fillRect(x, y + 54, w, 1);
+  ctx.save(); ctx.shadowColor = 'rgba(40,30,70,0.14)'; ctx.shadowBlur = 60; ctx.shadowOffsetY = 24;
+  rrect(ctx, x, y, w, h, 20); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.restore();
+  rrect(ctx, x + 0.5, y + 0.5, w - 1, h - 1, 20); ctx.strokeStyle = 'rgba(23,21,28,0.1)'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = 'rgba(23,21,28,0.06)'; ctx.fillRect(x, y + 54, w, 1);
   ['#ff5f57', '#febc2e', '#28c840'].forEach((c, i) => { ctx.beginPath(); ctx.arc(x + 28 + i * 22, y + 27, 7, 0, 7); ctx.fillStyle = c; ctx.fill(); });
   const tabs = ['Canvas', 'Timeline', 'Agent'];
   let tx = x + w / 2 - 210;
@@ -126,6 +128,6 @@ function numBadge(ctx, n, x, y, t, t0, col = C.lime) {
   at(ctx, x, y, k, () => {
     ctx.beginPath(); ctx.arc(0, 0, 22, 0, 7); ctx.fillStyle = col; ctx.fill();
     ctx.beginPath(); ctx.arc(0, 0, 22 + 10 * (1 - k) + 6 * (0.5 + 0.5 * Math.sin(t * 4)), 0, 7); ctx.strokeStyle = rgba(col, 0.4); ctx.lineWidth = 2; ctx.stroke();
-    txt(ctx, String(n), 0, 8, { size: 22, weight: 800, fam: BODY, color: '#0b0b12', align: 'center' });
+    txt(ctx, String(n), 0, 8, { size: 22, weight: 800, fam: BODY, color: '#ffffff', align: 'center' });
   });
 }

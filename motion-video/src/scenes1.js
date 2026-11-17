@@ -21,7 +21,7 @@ function sHook(ctx, t) {
     const t0 = WT(1, w) - 0.1, k = A(t, t0, 0.7, E.expo); if (k <= 0) return;
     const x = 150 + i * 412, y = 190 + (1 - k) * 60, tw0 = 380, th = 400 - 120 * A(t, tb, 0.7, E.inOut);
     withA(ctx, k * dim, () => {
-      card(ctx, x, y, tw0, th, { fill: 'rgba(255,255,255,0.04)', r: 26 });
+      card(ctx, x, y, tw0, th, { fill: 'rgba(23,21,28,0.04)', r: 26 });
       const cx = x + tw0 / 2, cy = y + th / 2 - 30, lt = t - t0;
       ctx.save(); rrect(ctx, x, y, tw0, th, 26); ctx.clip();
       if (i === 0) { // bouncing letters
@@ -32,13 +32,13 @@ function sHook(ctx, t) {
         at(ctx, cx + 90, cy, 1, () => { rrect(ctx, -40, -40, 80, 80, 14); ctx.fillStyle = C.violet; ctx.fill(); }, -lt * 1.2);
       } else if (i === 2) { // stopwatch + ruler
         iClock(ctx, cx, cy - 20, 130, C.ink, lt * 6);
-        for (let j = 0; j < 25; j++) { ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(x + 40 + j * 12.5, cy + 80, 2, j % 5 ? 12 : 24); }
+        for (let j = 0; j < 25; j++) { ctx.fillStyle = 'rgba(23,21,28,0.35)'; ctx.fillRect(x + 40 + j * 12.5, cy + 80, 2, j % 5 ? 12 : 24); }
         ctx.fillStyle = C.lime; ctx.fillRect(x + 40 + ((lt * 60) % 300), cy + 66, 4, 44);
       } else { // A→B wipe
         const p = (lt * 0.7) % 1, kk = E.inOut(clamp((p - 0.2) / 0.5));
         rrect(ctx, cx - 120, cy - 70, 240, 140, 16); ctx.fillStyle = C.violet; ctx.fill();
         ctx.save(); rrect(ctx, cx - 120, cy - 70, 240, 140, 16); ctx.clip(); ctx.fillStyle = C.cyan; ctx.fillRect(cx - 120 + 240 * (1 - kk), cy - 70, 240, 140); ctx.restore();
-        txt(ctx, kk < 0.5 ? 'A' : 'B', cx, cy + 22, { size: 64, weight: 900, align: 'center', color: '#0b0b12' });
+        txt(ctx, kk < 0.5 ? 'A' : 'B', cx, cy + 22, { size: 64, weight: 900, align: 'center', color: '#ffffff' });
       }
       ctx.restore();
       txt(ctx, label, x + 30, y + th - 34, { size: 28, weight: 700, fam: BODY });
@@ -48,14 +48,14 @@ function sHook(ctx, t) {
   const pk = A(t, tb - 0.1, 0.8, E.expo); if (pk <= 0) return;
   withA(ctx, pk, () => {
     const x = 150, y = 520 + (1 - pk) * 80, w = 1620, h = 440;
-    card(ctx, x, y, w, h, { fill: 'rgba(14,14,24,0.95)', r: 22 });
+    card(ctx, x, y, w, h, { fill: '#ffffff', r: 22 });
     sectionLabel(ctx, 'Traditional software · timeline', x + 30, y + 40);
     const layers = ['Title', 'Subtitle', 'Shape 1', 'Shape 2', 'Logo', 'Camera'];
     const r = rand(7);
     layers.forEach((L, li) => {
       const ry = y + 80 + li * 52;
       txt(ctx, L, x + 30, ry + 24, { size: 20, weight: 500, fam: BODY, color: C.dim });
-      ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fillRect(x + 160, ry + 2, 1040, 36);
+      ctx.fillStyle = 'rgba(23,21,28,0.05)'; ctx.fillRect(x + 160, ry + 2, 1040, 36);
       for (let j = 0; j < 34; j++) {
         const kx = x + 175 + r() * 1010, ka = tb + 0.1 + r() * 3.0;
         const kk = A(t, ka, 0.25, E.back); if (kk <= 0) continue;
@@ -92,7 +92,7 @@ function sAITools(ctx, t) {
   withA(ctx, fk, () => {
     at(ctx, r[0] + r[2] / 2, r[1] + r[3] / 2 + (1 - fk) * 60, 1, () => frameInto(ctx, 1, -r[2] / 2, -r[3] / 2, r[2], r[3], c => genFrame(c, t)));
     const ik = win(t, WT(2, 'impressive') - 0.1, WT(2, 'getting'));
-    withA(ctx, ik, () => { pill(ctx, r[0] + 30, r[1] - 40, 'Looks impressive', { size: 24, dot: C.lime, fill: 'rgba(20,20,30,0.9)' }); });
+    withA(ctx, ik, () => { pill(ctx, r[0] + 30, r[1] - 40, 'Looks impressive', { size: 24, dot: C.lime, fill: 'rgba(255,255,255,0.96)' }); });
     const marks = [['text', 0.06, 0.25, 0.5, 0.2], ['layouts', 0.6, 0.45, 0.42, 0.55], ['brand', 0.05, 0.05, 0.2, 0.13]];
     marks.forEach(([w, fx, fy, fw, fh], i) => {
       const k = A(t, WT(2, w), 0.45, E.out); if (k <= 0) return;
@@ -113,7 +113,7 @@ function sAITools(ctx, t) {
   const ek = A(t, WT(2, 'editing') - 0.3, 0.6, E.expo);
   withA(ctx, ek, () => {
     txt(ctx, '= just as much editing afterward', x, 720, { size: 30, weight: 700, color: C.pink });
-    rrect(ctx, x, 750, 560, 18, 9); ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fill();
+    rrect(ctx, x, 750, 560, 18, 9); ctx.fillStyle = 'rgba(23,21,28,0.08)'; ctx.fill();
     rrect(ctx, x, 750, 560 * E.inOut(prog(t, WT(2, 'editing'), 1.4)), 18, 9); ctx.fillStyle = C.pink; ctx.fill();
   });
 }
@@ -129,7 +129,7 @@ function sIdea(ctx, t) {
       const k = A(t, WT(3, w) - 0.1, 0.6, E.back); if (k <= 0) return;
       const x = 960 + (i - 1) * lerp(470, 400, wk), y = 560;
       at(ctx, x, y, k, () => {
-        card(ctx, -180, -120, 360, 240, { fill: 'rgba(255,255,255,0.05)', stroke: rgba(col, 0.6), r: 28 });
+        card(ctx, -180, -120, 360, 240, { fill: 'rgba(23,21,28,0.05)', stroke: rgba(col, 0.6), r: 28 });
         if (i === 0) iSpark(ctx, 0, -40, 70, col); else if (i === 1) cursor(ctx, -12, -70, 1.8); else {
           ctx.strokeStyle = col; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-60, -10); ctx.bezierCurveTo(-10, -10, 10, -80, 60, -80); ctx.stroke();
         }
@@ -139,7 +139,7 @@ function sIdea(ctx, t) {
     if (wk > 0) {
       withA(ctx, wk, () => {
         ctx.strokeStyle = rgba(C.lime, 0.8); ctx.lineWidth = 3; rrect(ctx, 960 - 640 * wk, 400, 1280 * wk, 320, 40); ctx.stroke();
-        pill(ctx, 960, 780, 'One workspace', { size: 30, align: 'center', dot: C.lime, fill: 'rgba(200,255,60,0.12)', stroke: rgba(C.lime, 0.5) });
+        pill(ctx, 960, 780, 'One workspace', { size: 30, align: 'center', dot: C.lime, fill: 'rgba(20,160,110,0.12)', stroke: rgba(C.lime, 0.5) });
       });
     }
   });
@@ -160,7 +160,7 @@ function sBrief(ctx, t) {
     const bk = A(t, S(5), 0.8, E.expo);
     withA(ctx, bk, () => {
       const x = 130, y = 180 + (1 - bk) * 50;
-      card(ctx, x, y, 700, 500, { fill: 'rgba(255,255,255,0.045)', r: 26 });
+      card(ctx, x, y, 700, 500, { fill: 'rgba(23,21,28,0.045)', r: 26 });
       sectionLabel(ctx, 'Creative brief', x + 40, y + 58, C.lime);
       txt(ctx, 'Promo video', x + 40, y + 120, { size: 52, weight: 850 });
       const rows = [['Format', 'Promotional video', 'promotional'], ['Product', 'AI productivity tool', 'productivity'], ['Audience', 'Creators & small businesses', 'creators']];
@@ -174,10 +174,10 @@ function sBrief(ctx, t) {
     const ak = A(t, S(6), 0.8, E.expo);
     withA(ctx, ak, () => {
       const x = 890, y = 180 + (1 - ak) * 50;
-      card(ctx, x, y, 900, 500, { fill: 'rgba(255,255,255,0.045)', r: 26 });
+      card(ctx, x, y, 900, 500, { fill: 'rgba(23,21,28,0.045)', r: 26 });
       sectionLabel(ctx, 'Prepared assets', x + 40, y + 58, C.cyan);
       const thumbs = [['Source footage', 'source', c => drawFootage(c, (t * 1.2) % 20)], ['Product screens', 'product', c => drawAssistant(c, 9.5)],
-        ['Visual direction', 'simple', c => { c.fillStyle = '#0d0b26'; c.fillRect(0, 0, W, H); [P.brand, '#8f7bff', C.cyan, '#f4f5fa'].forEach((col, j) => { c.beginPath(); c.arc(330 + j * 420, 430, 160, 0, 7); c.fillStyle = col; c.fill(); }); txt(c, 'Aa  Inter Display', 960, 860, { size: 150, weight: 850, align: 'center' }); }]];
+        ['Visual direction', 'simple', c => { c.fillStyle = '#0d0b26'; c.fillRect(0, 0, W, H); [P.brand, '#8f7bff', C.cyan, '#f4f5fa'].forEach((col, j) => { c.beginPath(); c.arc(330 + j * 420, 430, 160, 0, 7); c.fillStyle = col; c.fill(); }); txt(c, 'Aa  Inter Display', 960, 860, { size: 150, weight: 850, align: 'center', color: '#ffffff' }); }]];
       thumbs.forEach(([lab, w, fn], i) => {
         const k = A(t, WT(6, w) - 0.1, 0.6, E.back); if (k <= 0) return;
         const tx = x + 40 + i * 280, ty = y + 110;
@@ -199,7 +199,7 @@ function sBrief(ctx, t) {
   withA(ctx, pk, () => {
     kicker(ctx, 'Step 1 · First version', t, tg);
     const y = 400 + (1 - pk) * 40;
-    card(ctx, 360, y, 1200, 110, { fill: 'rgba(255,255,255,0.06)', stroke: rgba(C.violet, 0.6), r: 55 });
+    card(ctx, 360, y, 1200, 110, { fill: 'rgba(23,21,28,0.06)', stroke: rgba(C.violet, 0.6), r: 55 });
     iSpark(ctx, 425, y + 55, 36, C.violet);
     const s = typed('Build a 30-second promo from this brief and these assets.', t, tg + 0.2, 48);
     txt(ctx, s + (t < tg + 1.6 && caret(t) ? '|' : ''), 470, y + 66, { size: 32, weight: 550, fam: BODY });
@@ -208,7 +208,7 @@ function sBrief(ctx, t) {
     withA(ctx, bk, () => {
       txt(ctx, gp < 1 ? 'Building first version…' : 'First version ready', 360, y + 220, { size: 28, weight: 650, fam: BODY, color: gp < 1 ? C.dim : C.lime });
       txt(ctx, Math.round(gp * 100) + '%', 1560, y + 220, { size: 28, weight: 700, fam: MONO, align: 'right' });
-      rrect(ctx, 360, y + 245, 1200, 12, 6); ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fill();
+      rrect(ctx, 360, y + 245, 1200, 12, 6); ctx.fillStyle = 'rgba(23,21,28,0.08)'; ctx.fill();
       rrect(ctx, 360, y + 245, 1200 * E.inOut(gp), 12, 6); ctx.fillStyle = gradText(ctx, 360, 1560, C.violet, C.cyan); ctx.fill();
       for (let i = 0; i < 6; i++) {
         const k = A(t, tg + 1.7 + i * 0.2, 0.4, E.back); if (k <= 0) continue;
@@ -224,13 +224,13 @@ function sNext(ctx, t) {
   say(ctx, 'what happens next.', 450, t, WT(8, 'what') - 0.05, { size: 110, weight: 900 });
   const rk = A(t, WT(8, 'refine') - 0.1, 0.6, E.back);
   if (rk > 0) at(ctx, 620, 700, rk, () => {
-    card(ctx, -260, -100, 520, 200, { fill: 'rgba(200,255,60,0.08)', stroke: rgba(C.lime, 0.6), r: 30 });
+    card(ctx, -260, -100, 520, 200, { fill: 'rgba(20,160,110,0.08)', stroke: rgba(C.lime, 0.6), r: 30 });
     iCheck(ctx, -170, 0, 70, C.lime, A(t, WT(8, 'refine'), 0.5)); txt(ctx, 'Refine', -110, 26, { size: 76, weight: 900, color: C.lime });
   });
   const bk = A(t, WT(8, 'rebuilding') - 0.1, 0.6, E.back);
   if (bk > 0) at(ctx, 1300, 700, bk, () => {
     card(ctx, -260, -100, 520, 200, { fill: 'rgba(255,90,90,0.07)', stroke: 'rgba(255,90,90,0.5)', r: 30 });
-    iCross(ctx, -170, 0, 60, C.red); txt(ctx, 'Rebuild', -110, 26, { size: 76, weight: 900, color: 'rgba(255,255,255,0.55)' });
+    iCross(ctx, -170, 0, 60, C.red); txt(ctx, 'Rebuild', -110, 26, { size: 76, weight: 900, color: 'rgba(23,21,28,0.55)' });
     const sk = A(t, WT(8, 'entire'), 0.4); ctx.fillStyle = C.red; ctx.fillRect(-118, -6, 300 * sk, 8);
   });
   fadeTxt(ctx, 'without redoing the whole video by hand', W / 2, 900, t, WT(8, 'manually') - 0.2, { align: 'center', size: 30 });
@@ -241,7 +241,7 @@ const RL = [100, 200, 840, 472.5], RR = [980, 200, 840, 472.5];
 // Real footage in the comparison: media/src = source footage, media/fin = the Fotor Agent result (30 fps JPEG frames).
 // Each clip is cut to the VO beats: [main time, clip time, rate, max clip time]. Both panels share the same cuts
 // once the enhanced version is shown, so the comparison always shows the same moment of the same material.
-const CUTS = [[76.6, 0, 0], [77.5, 0], [80.4, 5.5], [82.6, 23.6, 1, 29.0], [96.2, 0]];
+const CUTS = [[76.6, 0, 0], [77.6, 0], [80.4, 7.0], [82.6, 24.3, 1, 29.0], [96.2, 0]];
 const SEG_L = [[64.1, 17.5, 1, 29.9], ...CUTS], SEG_R = [[0, 0, 0], ...CUTS];
 function segTime(t, segs) {
   let g = segs[0]; for (const s of segs) if (t >= s[0]) g = s;
@@ -267,7 +267,7 @@ function drawVid(ctx, name, sec, x, y, w, h, o = {}) {
   if (o.filter) ctx.filter = o.filter;
   if (e && e.img.complete && e.img.naturalWidth) ctx.drawImage(e.img, x, y, w, h);
   ctx.restore();
-  rrect(ctx, x, y, w, h, 18); ctx.strokeStyle = o.stroke || 'rgba(255,255,255,0.18)'; ctx.lineWidth = 2; ctx.stroke();
+  rrect(ctx, x, y, w, h, 18); ctx.strokeStyle = o.stroke || 'rgba(23,21,28,0.18)'; ctx.lineWidth = 2; ctx.stroke();
 }
 function sCompare(ctx, t) {
   kicker(ctx, 'Same footage · two treatments', t, S(9) + 0.1);
@@ -275,14 +275,14 @@ function sCompare(ctx, t) {
   const leftOn = win(t, S(10), EN(10) + 0.2) * 1;
   withA(ctx, lk, () => {
     drawVid(ctx, 'src', segTime(t, SEG_L), RL[0] - (1 - lk) * 200, RL[1], RL[2], RL[3], { stroke: leftOn > 0.5 ? rgba(C.amber, 0.9) : undefined });
-    pill(ctx, RL[0], RL[1] - 36, 'ORIGINAL', { size: 20, fill: 'rgba(20,20,30,0.9)', dot: C.amber });
+    pill(ctx, RL[0], RL[1] - 36, 'ORIGINAL', { size: 20, fill: 'rgba(255,255,255,0.96)', dot: C.amber });
   });
   withA(ctx, rk, () => {
     const enh = t > S(11) - 0.05;
     drawVid(ctx, 'fin', segTime(t, SEG_R), RR[0] + (1 - rk) * 200, RR[1], RR[2], RR[3],
       { filter: enh ? 'none' : 'grayscale(1) brightness(0.35)', stroke: enh ? rgba(C.lime, 0.9) : undefined });
     if (!enh) { txt(ctx, 'Enhanced version', RR[0] + RR[2] / 2, RR[1] + RR[3] / 2 + 12, { size: 34, weight: 750, align: 'center', color: C.dim }); }
-    pill(ctx, RR[0], RR[1] - 36, 'ENHANCED', { size: 20, fill: 'rgba(20,20,30,0.9)', dot: C.lime });
+    pill(ctx, RR[0], RR[1] - 36, 'ENHANCED', { size: 20, fill: 'rgba(255,255,255,0.96)', dot: C.lime });
     const fl = 1 - A(t, S(11) - 0.05, 0.5); if (fl < 1 && fl > 0) { ctx.fillStyle = `rgba(255,255,255,${fl * 0.6})`; ctx.fillRect(RR[0], RR[1], RR[2], RR[3]); }
   });
   const Y = 760;
@@ -295,13 +295,13 @@ function sCompare(ctx, t) {
   // b) the enhanced
   const b0 = S(12), b1 = EN(12) + 0.3;
   withA(ctx, win(t, b0, b1), () => {
-    const pts = [['Headline moves into position', 'headline', 770, 455, 80.4], ['Graphics create depth', 'supporting', 155, 475, 82.6], ['Data becomes an animated visual', 'data', 115, 356, 99]];
+    const pts = [['Headline moves into position', 'headline', 672, 590, 80.4], ['Graphics create depth', 'supporting', 557, 702, 82.6], ['Data becomes an animated visual', 'data', 576, 475, 99]];
     pts.forEach(([s, w, fx, fy, off], i) => {
       withA(ctx, 1 - A(t, off - 0.2, 0.2), () => numBadge(ctx, i + 1, mapX(RR, fx), mapY(RR, fy), t, WT(12, w)));
       const k = A(t, WT(12, w), 0.6, E.expo); if (k <= 0) return;
       withA(ctx, k, () => {
         const x = 160 + i * 560, y = Y + 50;
-        card(ctx, x, y - 40 + (1 - k) * 20, 520, 120, { fill: 'rgba(200,255,60,0.06)', stroke: rgba(C.lime, 0.35), r: 20, shadow: false });
+        card(ctx, x, y - 40 + (1 - k) * 20, 520, 120, { fill: 'rgba(20,160,110,0.06)', stroke: rgba(C.lime, 0.35), r: 20, shadow: false });
         txt(ctx, String(i + 1), x + 32, y + 36 + (1 - k) * 20, { size: 34, weight: 800, fam: MONO, color: C.lime });
         txt(ctx, s, x + 78, y + 32 + (1 - k) * 20, { size: 25, weight: 650, fam: BODY });
       });
@@ -313,12 +313,12 @@ function sCompare(ctx, t) {
     const gk = A(t, WT(13, 'alignment'), 0.8, E.inOut);
     ctx.save(); rrect(ctx, RR[0], RR[1], RR[2], RR[3], 18); ctx.clip();
     ctx.strokeStyle = rgba(C.cyan, 0.55); ctx.lineWidth = 1.5;
-    for (let i = 0; i <= 12; i++) { const x = mapX(RR, 120 + i * (1700 / 12)); ctx.beginPath(); ctx.moveTo(x, RR[1]); ctx.lineTo(x, RR[1] + RR[3] * gk); ctx.stroke(); }
-    ctx.strokeStyle = C.pink; ctx.lineWidth = 2; const lx = mapX(RR, 120); ctx.beginPath(); ctx.moveTo(lx, RR[1]); ctx.lineTo(lx, RR[1] + RR[3] * gk); ctx.stroke();
+    for (let i = 0; i <= 12; i++) { const x = mapX(RR, 960 + (i - 6) * (1700 / 12)); ctx.beginPath(); ctx.moveTo(x, RR[1]); ctx.lineTo(x, RR[1] + RR[3] * gk); ctx.stroke(); }
+    ctx.strokeStyle = C.pink; ctx.lineWidth = 2; const lx = mapX(RR, 960); ctx.beginPath(); ctx.moveTo(lx, RR[1]); ctx.lineTo(lx, RR[1] + RR[3] * gk); ctx.stroke();
     ctx.restore();
     const sk = A(t, WT(13, 'spacing'), 0.6);
     if (sk > 0) withA(ctx, sk, () => {
-      [[292, 356]].forEach(([y0, y1]) => { const x = mapX(RR, 870); arrowLine(ctx, x, mapY(RR, y0), x, mapY(RR, y1), 1, C.pink, 2); arrowLine(ctx, x, mapY(RR, y1), x, mapY(RR, y0), 1, C.pink, 2); });
+      [[280, 405]].forEach(([y0, y1]) => { const x = mapX(RR, 1190); arrowLine(ctx, x, mapY(RR, y0), x, mapY(RR, y1), 1, C.pink, 2); arrowLine(ctx, x, mapY(RR, y1), x, mapY(RR, y0), 1, C.pink, 2); });
     });
     txt(ctx, 'Alignment', 260, Y + 40, { size: 48, weight: 850, color: C.cyan }); fadeTxt(ctx, '+ spacing', 260, Y + 100, t, WT(13, 'spacing'), { size: 40, weight: 800, color: C.pink, fam: DISPLAY });
     const vk = A(t, WT(13, 'text'), 0.6, E.out), jk = A(t, WT(13, 'together') - 0.3, 0.9, E.inOut);

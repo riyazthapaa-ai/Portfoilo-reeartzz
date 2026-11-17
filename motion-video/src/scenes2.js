@@ -6,7 +6,7 @@ function costEq(ctx, cx, cy, t, t1, t2, t3) {
   blocks.forEach(([dx, big, small, t0, col], i) => {
     const k = A(t, t0, 0.6, E.back); if (k <= 0) return;
     at(ctx, cx + dx, cy, 0.75 + 0.25 * k, () => withA(ctx, clamp(k * 1.5), () => {
-      card(ctx, -250, -150, 500, 300, { fill: i === 2 ? 'rgba(200,255,60,0.07)' : 'rgba(255,255,255,0.045)', stroke: i === 2 ? rgba(C.lime, 0.5) : C.line, r: 30 });
+      card(ctx, -250, -150, 500, 300, { fill: i === 2 ? 'rgba(20,160,110,0.07)' : 'rgba(23,21,28,0.045)', stroke: i === 2 ? rgba(C.lime, 0.5) : C.line, r: 30 });
       const s = i === 2 ? '$' + (1.8 * E.out(prog(t, t0, 1.3))).toFixed(2) : big;
       txt(ctx, s, 0, 40, { size: 120, weight: 900, align: 'center', color: col, ls: -4 });
       txt(ctx, small, 0, 100, { size: 26, weight: 600, fam: BODY, align: 'center', color: C.dim });
@@ -35,7 +35,7 @@ function sCost(ctx, t) {
       txt(ctx, 'without hand-building every animation.', 260, 700, { size: 34, weight: 500, fam: BODY, color: C.dim });
       for (let i = 0; i < 12; i++) {
         const k = A(t, S(18) + 0.5 + i * 0.28, 0.45, E.back); const x = 260 + (i % 6) * 235, y = 760 + Math.floor(i / 6) * 130;
-        card(ctx, x, y, 215, 110, { fill: 'rgba(255,255,255,0.03)', shadow: false, r: 16 });
+        card(ctx, x, y, 215, 110, { fill: 'rgba(23,21,28,0.03)', shadow: false, r: 16 });
         if (k > 0) at(ctx, x + 107, y + 55, k, () => {
           const col = [C.violet, C.cyan, C.lime, C.pink, C.amber][i % 5], ph = t * 2 + i;
           if (i % 3 === 0) { rrect(ctx, -60, -10, 120 * (0.5 + 0.5 * Math.sin(ph)), 20, 10); ctx.fillStyle = col; ctx.fill(); }
@@ -55,7 +55,7 @@ function sCost(ctx, t) {
       const t0 = ci ? S(20) : c0 + 0.2, k = A(t, t0, 0.7, E.expo); if (k <= 0) return;
       withA(ctx, k, () => {
         const y = 200 + (1 - k) * 40;
-        card(ctx, x, y, 760, 720, { fill: 'rgba(255,255,255,0.04)', stroke: rgba(col, 0.4), r: 28 });
+        card(ctx, x, y, 760, 720, { fill: 'rgba(23,21,28,0.04)', stroke: rgba(col, 0.4), r: 28 });
         txt(ctx, title, x + 44, y + 84, { size: 44, weight: 850, color: col });
         txt(ctx, sub, x + 44, y + 124, { size: 24, weight: 500, fam: BODY, color: C.faint });
         rows.forEach(([r, i, w], j) => chip(ctx, r, x + 44, y + 210 + j * 86, t, WT(i, w) - 0.1, { align: 'left', col, size: 28 }));
@@ -63,7 +63,7 @@ function sCost(ctx, t) {
         const bk = A(t, WT(bi, bw), 0.5); if (bk <= 0) return;
         withA(ctx, bk, () => {
           txt(ctx, blab, x + 44, y + 570, { size: 26, weight: 600, fam: BODY, color: C.dim });
-          rrect(ctx, x + 44, y + 600, 672, 28, 14); ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fill();
+          rrect(ctx, x + 44, y + 600, 672, 28, 14); ctx.fillStyle = 'rgba(23,21,28,0.08)'; ctx.fill();
           const p = E.inOut(prog(t, WT(bi, bw), ci ? 1.2 : 3.5)) * frac;
           rrect(ctx, x + 44, y + 600, 672 * p, 28, 14); ctx.fillStyle = col; ctx.fill();
           txt(ctx, ci ? 'shorter' : 'significant work', x + 716, y + 680, { size: 24, weight: 700, fam: BODY, color: col, align: 'right' });
@@ -113,7 +113,7 @@ function sCanvas(ctx, t) {
   withA(ctx, wk, () => {
     appWindow(ctx, WX, WY, WWd, WH, 'Canvas');
     // tool rail
-    for (let i = 0; i < 6; i++) { rrect(ctx, WX + 22, WY + 90 + i * 64, 44, 44, 12); ctx.fillStyle = i === 1 ? 'rgba(139,92,255,0.35)' : 'rgba(255,255,255,0.05)'; ctx.fill(); }
+    for (let i = 0; i < 6; i++) { rrect(ctx, WX + 22, WY + 90 + i * 64, 44, 44, 12); ctx.fillStyle = i === 1 ? 'rgba(139,92,255,0.35)' : 'rgba(23,21,28,0.05)'; ctx.fill(); }
     txt(ctx, 'T', WX + 44, WY + 122 + 64, { size: 24, weight: 800, align: 'center' });
     const R = [WX + 110, WY + 90, 1240, 697.5];
     const st = canvasState(t);
@@ -128,11 +128,11 @@ function sCanvas(ctx, t) {
       ctx.fillStyle = '#fff'; ctx.fillRect(R[0] + d - 2, R[1], 4, R[3]);
       ctx.beginPath(); ctx.arc(R[0] + d, R[1] + R[3] / 2, 24, 0, 7); ctx.fill();
       txt(ctx, '‹ ›', R[0] + d, R[1] + R[3] / 2 + 8, { size: 24, weight: 800, fam: BODY, color: '#111', align: 'center' });
-      pill(ctx, R[0] + 20, R[1] + R[3] - 40, 'Before', { size: 22, fill: 'rgba(0,0,0,0.6)' });
-      pill(ctx, R[0] + R[2] - 20, R[1] + R[3] - 40, 'After', { size: 22, align: 'right', fill: 'rgba(0,0,0,0.6)', dot: C.lime });
+      pill(ctx, R[0] + 20, R[1] + R[3] - 40, 'Before', { size: 22, fill: 'rgba(255,255,255,0.94)' });
+      pill(ctx, R[0] + R[2] - 20, R[1] + R[3] - 40, 'After', { size: 22, align: 'right', fill: 'rgba(255,255,255,0.94)', dot: C.lime });
     } else frameInto(ctx, 3, R[0], R[1], R[2], R[3], c => drawPromoEnhanced(c, t, st), { shadow: false });
     const nk = win(t, S(23), S(24));
-    withA(ctx, nk, () => pill(ctx, R[0] + R[2] - 20, R[1] + 36, 'No regeneration needed', { size: 22, align: 'right', fill: 'rgba(10,10,20,0.85)', dot: C.lime }));
+    withA(ctx, nk, () => pill(ctx, R[0] + R[2] - 20, R[1] + 36, 'No regeneration needed', { size: 22, align: 'right', fill: 'rgba(255,255,255,0.94)', dot: C.lime }));
     // selections + cursor
     const size = 74 * st.hs, hx = mapX(R, 95), hy0 = mapY(R, 330 + st.hy - size * 0.95), hh = (size * 2.2) * R[3] / H;
     const hw = Math.max(tw(ctx, st.headline[0] || ' ', size, 850), tw(ctx, st.headline[1] || ' ', size, 850)) * R[2] / W + 30;
@@ -149,9 +149,9 @@ function sCanvas(ctx, t) {
     }
     // properties panel
     const px = WX + 1390, py = WY + 90;
-    rrect(ctx, px, py, 380, 790, 16); ctx.fillStyle = 'rgba(255,255,255,0.03)'; ctx.fill();
+    rrect(ctx, px, py, 380, 790, 16); ctx.fillStyle = 'rgba(23,21,28,0.03)'; ctx.fill();
     sectionLabel(ctx, 'Text', px + 24, py + 40);
-    rrect(ctx, px + 24, py + 58, 332, 92, 10); ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fill();
+    rrect(ctx, px + 24, py + 58, 332, 92, 10); ctx.fillStyle = 'rgba(23,21,28,0.06)'; ctx.fill();
     txt(ctx, st.headline[0] || '', px + 40, py + 96, { size: 20, weight: 600, fam: BODY }); txt(ctx, st.headline[1] || '', px + 40, py + 128, { size: 20, weight: 600, fam: BODY });
     sectionLabel(ctx, 'Accent color', px + 24, py + 200);
     const sw = [C.cyan, C.violet, C.lime, C.pink, C.amber];
@@ -161,13 +161,13 @@ function sCanvas(ctx, t) {
       if (on) { ctx.beginPath(); ctx.arc(x, y, 29, 0, 7); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke(); }
     });
     sectionLabel(ctx, 'Size', px + 24, py + 340);
-    rrect(ctx, px + 24, py + 370, 332, 8, 4); ctx.fillStyle = 'rgba(255,255,255,0.1)'; ctx.fill();
+    rrect(ctx, px + 24, py + 370, 332, 8, 4); ctx.fillStyle = 'rgba(23,21,28,0.1)'; ctx.fill();
     const sk = (st.hs - 0.7) / 0.9; rrect(ctx, px + 24, py + 370, 332 * sk, 8, 4); ctx.fillStyle = C.cyan; ctx.fill();
     ctx.beginPath(); ctx.arc(px + 24 + 332 * sk, py + 374, 12, 0, 7); ctx.fillStyle = '#fff'; ctx.fill();
     txt(ctx, Math.round(74 * st.hs) + ' px', px + 356, py + 340, { size: 20, weight: 600, fam: MONO, align: 'right', color: C.dim });
     sectionLabel(ctx, 'Position', px + 24, py + 450);
     [['X', 110], ['Y', Math.round(330 + st.hy)]].forEach(([l, v], i) => {
-      rrect(ctx, px + 24 + i * 172, py + 470, 160, 50, 10); ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fill();
+      rrect(ctx, px + 24 + i * 172, py + 470, 160, 50, 10); ctx.fillStyle = 'rgba(23,21,28,0.06)'; ctx.fill();
       txt(ctx, l, px + 44 + i * 172, py + 503, { size: 20, weight: 600, fam: MONO, color: C.faint }); txt(ctx, String(v), px + 168 + i * 172, py + 503, { size: 20, weight: 600, fam: MONO, align: 'right' });
     });
     // live step log
@@ -178,7 +178,7 @@ function sCanvas(ctx, t) {
   // closing thought over the window
   const ck = win(t, S(29), EN(29) + 0.5);
   if (ck > 0) withA(ctx, ck, () => {
-    ctx.fillStyle = 'rgba(7,7,13,0.78)'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(245,242,236,0.9)'; ctx.fillRect(0, 0, W, H);
     chip(ctx, 'AI: a good starting point', 640, 500, t, WT(29, 'ai'), { size: 36, col: C.violet });
     chip(ctx, 'You: the intentional details', 1280, 500, t, WT(29, 'control'), { size: 36, col: C.lime });
     fadeTxt(ctx, '+', W / 2, 516, t, WT(29, 'control'), { align: 'center', size: 60, color: C.dim });
@@ -219,10 +219,10 @@ function sTimeline(ctx, t) {
     if (playing) iPlay(ctx, R[0] + R[2] + 38, R[1] + R[3] - 23, 24, C.lime);
     // tracks
     const TX = WX + 200, TW = 1560, TY = WY + 560, px = s => TX + s * TW / 30;
-    rrect(ctx, WX + 30, TY - 40, 1740, 370, 14); ctx.fillStyle = 'rgba(255,255,255,0.025)'; ctx.fill();
+    rrect(ctx, WX + 30, TY - 40, 1740, 370, 14); ctx.fillStyle = 'rgba(23,21,28,0.025)'; ctx.fill();
     for (let s = 0; s <= 30; s += 5) { txt(ctx, s + 's', px(s), TY - 12, { size: 16, weight: 500, fam: MONO, color: C.faint, align: 'center' }); }
     const lanes = [['Video', 0], ['Title', 1], ['Captions', 2], ['Audio', 3]];
-    lanes.forEach(([n, i]) => { txt(ctx, n, WX + 50, TY + 42 + i * 72, { size: 19, weight: 600, fam: BODY, color: C.dim }); ctx.fillStyle = 'rgba(255,255,255,0.04)'; ctx.fillRect(TX, TY + 10 + i * 72, TW, 56); });
+    lanes.forEach(([n, i]) => { txt(ctx, n, WX + 50, TY + 42 + i * 72, { size: 19, weight: 600, fam: BODY, color: C.dim }); ctx.fillStyle = 'rgba(23,21,28,0.04)'; ctx.fillRect(TX, TY + 10 + i * 72, TW, 56); });
     [[0, 10, 'Dashboard', P.brand], [10, 20, 'Assistant', '#14b8a6'], [20, 30, 'Promo', C.pink]].forEach(([a, b, n, c]) => {
       rrect(ctx, px(a) + 2, TY + 14, px(b) - px(a) - 4, 48, 8); ctx.fillStyle = rgba(c, 0.55); ctx.fill(); txt(ctx, n, px(a) + 14, TY + 45, { size: 18, weight: 650, fam: BODY });
     });
@@ -230,13 +230,13 @@ function sTimeline(ctx, t) {
     rrect(ctx, px(ts) + 2, TY + 86, px(ts + td) - px(ts) - 4, 48, 8); ctx.fillStyle = rgba(C.amber, 0.75); ctx.fill();
     if (tk > 0) { ctx.strokeStyle = rgba('#ffffff', tk); ctx.lineWidth = 3; rrect(ctx, px(ts) + 2, TY + 86, px(ts + td) - px(ts) - 4, 48, 8); ctx.stroke(); }
     txt(ctx, 'Title', px(ts) + 14, TY + 117, { size: 18, weight: 700, fam: BODY, color: '#1a1200' });
-    for (let i = 0; i < 9; i++) { const a = 1 + i * 3.2; rrect(ctx, px(a), TY + 158, px(a + 2.6) - px(a), 48, 8); ctx.fillStyle = 'rgba(47,224,255,0.3)'; ctx.fill(); }
+    for (let i = 0; i < 9; i++) { const a = 1 + i * 3.2; rrect(ctx, px(a), TY + 158, px(a + 2.6) - px(a), 48, 8); ctx.fillStyle = 'rgba(217,70,143,0.3)'; ctx.fill(); }
     // audio waveform + gain line
     const gk = Math.pow(10, gain / 20), r = rand(3), ay = TY + 262;
-    ctx.fillStyle = 'rgba(200,255,60,0.55)';
+    ctx.fillStyle = 'rgba(20,160,110,0.55)';
     for (let x = 0; x < TW; x += 6) { const h = (8 + r() * 18 + 6 * Math.sin(x * 0.02)) * gk; ctx.fillRect(TX + x, ay - h, 3, h * 2); }
     const gy = ay - 26 - gain * 3; ctx.strokeStyle = C.lime; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(TX, gy); ctx.lineTo(TX + TW, gy); ctx.stroke();
-    withA(ctx, win(t, 215.4, 219.6), () => pill(ctx, WX + 1600, ay - 60, `${gain.toFixed(1)} dB`, { size: 20, fill: 'rgba(20,20,30,0.95)', dot: C.lime }));
+    withA(ctx, win(t, 215.4, 219.6), () => pill(ctx, WX + 1600, ay - 60, `${gain.toFixed(1)} dB`, { size: 20, fill: 'rgba(255,255,255,0.96)', dot: C.lime }));
     // playhead
     ctx.fillStyle = C.red; ctx.fillRect(px(ph) - 1, TY - 30, 3, 330); ctx.beginPath(); ctx.moveTo(px(ph) - 9, TY - 34); ctx.lineTo(px(ph) + 9, TY - 34); ctx.lineTo(px(ph), TY - 22); ctx.fill();
     // action captions
@@ -273,7 +273,7 @@ function sAgent(ctx, t) {
     withA(ctx, gk, () => {
       const gx = R[0], gy = R[1] + R[3] + 40, gw = 560, gh = 110;
       sectionLabel(ctx, 'Title scale · 0 → 1.0 s', gx, gy);
-      ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.lineWidth = 1.5; ctx.strokeRect(gx, gy + 14, gw, gh);
+      ctx.strokeStyle = 'rgba(23,21,28,0.15)'; ctx.lineWidth = 1.5; ctx.strokeRect(gx, gy + 14, gw, gh);
       ctx.strokeStyle = C.violet; ctx.lineWidth = 3; ctx.beginPath();
       for (let i = 0; i <= 60; i++) { const k = i / 60; ctx.lineTo(gx + k * gw, gy + 14 + gh - (0.6 + 0.4 * E.out(k) - 0.6) / 0.4 * (gh - 10) - 5); }
       ctx.stroke();
@@ -282,7 +282,7 @@ function sAgent(ctx, t) {
     });
     // chat panel
     const cx = WX + 1200, cy = WY + 90, cw = 560;
-    rrect(ctx, cx, cy, cw, 780, 16); ctx.fillStyle = 'rgba(255,255,255,0.03)'; ctx.fill();
+    rrect(ctx, cx, cy, cw, 780, 16); ctx.fillStyle = 'rgba(23,21,28,0.03)'; ctx.fill();
     const loop = A(t, S(41) + 0.2, 0.6);
     withA(ctx, 1 - loop, () => {
       iSpark(ctx, cx + 36, cy + 40, 26, C.violet); txt(ctx, 'Agent', cx + 60, cy + 49, { size: 24, weight: 750, fam: BODY });
@@ -301,13 +301,13 @@ function sAgent(ctx, t) {
       y = bubble(m2, y, S(38), 'rgba(139,92,255,0.35)');
       [['Font', 'font'], ['Color', 'color'], ['Position', 'position'], ['Footage', 'footage']].forEach(([s, w], i) => {
         const k = A(t, WT(38, w), 0.4, E.back); if (k <= 0) return;
-        at(ctx, cx + 100 + (i % 2) * 250, y + 30 + Math.floor(i / 2) * 64, k, () => { pill(ctx, -60, 0, s, { size: 20, fill: 'rgba(200,255,60,0.1)', stroke: rgba(C.lime, 0.5) }); iLock(ctx, -82, 2, 26, C.lime); });
+        at(ctx, cx + 100 + (i % 2) * 250, y + 30 + Math.floor(i / 2) * 64, k, () => { pill(ctx, -60, 0, s, { size: 20, fill: 'rgba(20,160,110,0.1)', stroke: rgba(C.lime, 0.5) }); iLock(ctx, -82, 2, 26, C.lime); });
       });
       y += 150;
       const rk2 = A(t, WT(39, 'specificity'), 0.5);
-      if (rk2 > 0 && t < WT(39, 'specificity') + 1.2) [0, 1, 2].forEach(i => { ctx.beginPath(); ctx.arc(cx + 60 + i * 22, y + 20, 7, 0, 7); ctx.fillStyle = Math.floor(t * 6) % 3 === i ? C.violet : 'rgba(255,255,255,0.25)'; ctx.fill(); });
+      if (rk2 > 0 && t < WT(39, 'specificity') + 1.2) [0, 1, 2].forEach(i => { ctx.beginPath(); ctx.arc(cx + 60 + i * 22, y + 20, 7, 0, 7); ctx.fillStyle = Math.floor(t * 6) % 3 === i ? C.violet : 'rgba(23,21,28,0.25)'; ctx.fill(); });
       else if (rk2 > 0) withA(ctx, A(t, WT(39, 'specificity') + 1.2, 0.4), () => {
-        rrect(ctx, cx + 30, y, cw - 70, 200, 16); ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fill();
+        rrect(ctx, cx + 30, y, cw - 70, 200, 16); ctx.fillStyle = 'rgba(23,21,28,0.06)'; ctx.fill();
         txt(ctx, 'Updated 1 animation', cx + 54, y + 42, { size: 23, weight: 750, fam: BODY, color: C.lime });
         ['Title scale 60% → 100%', 'Duration 1.0 s · ease-out', 'Everything else unchanged'].forEach((s, i) => { iCheck(ctx, cx + 64, y + 84 + i * 38, 18, C.lime); txt(ctx, s, cx + 86, y + 91 + i * 38, { size: 21, weight: 550, fam: BODY, color: C.dim }); });
       });
@@ -315,15 +315,15 @@ function sAgent(ctx, t) {
     // describe ⇄ edit loop
     withA(ctx, loop, () => {
       const ox = cx + cw / 2, oy = cy + 360, a = t * 1.4;
-      ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(ox, oy, 170, 0, 7); ctx.stroke();
+      ctx.strokeStyle = 'rgba(23,21,28,0.15)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(ox, oy, 170, 0, 7); ctx.stroke();
       [0, Math.PI].forEach(o => { ctx.beginPath(); ctx.arc(ox + Math.cos(a + o) * 170, oy + Math.sin(a + o) * 170, 8, 0, 7); ctx.fillStyle = C.lime; ctx.fill(); });
       [['Describe it', 'when that’s faster', -1, C.violet, 'natural'], ['Edit it directly', 'canvas · timeline', 1, C.cyan, 'direct']].forEach(([a1, b1, s, col, w]) => {
         const k = A(t, WT(41, w) - 0.1, 0.5, E.back); if (k <= 0) return;
-        at(ctx, ox, oy + s * 170, k, () => { card(ctx, -190, -64, 380, 128, { fill: '#171726', stroke: rgba(col, 0.6), r: 22 }); txt(ctx, a1, 0, -4, { size: 32, weight: 850, align: 'center', color: col }); txt(ctx, b1, 0, 36, { size: 21, weight: 500, fam: BODY, align: 'center', color: C.dim }); });
+        at(ctx, ox, oy + s * 170, k, () => { card(ctx, -190, -64, 380, 128, { fill: '#ffffff', stroke: rgba(col, 0.6), r: 22 }); txt(ctx, a1, 0, -4, { size: 32, weight: 850, align: 'center', color: col }); txt(ctx, b1, 0, 36, { size: 21, weight: 500, fam: BODY, align: 'center', color: C.dim }); });
       });
       fadeTxt(ctx, 'Words + direct control', ox, cy + 700, t, WT(41, 'refine'), { align: 'center', size: 32, weight: 800, color: C.ink, fam: DISPLAY });
     });
-    withA(ctx, win(t, S(40), S(41) + 1.5), () => pill(ctx, R[0] + R[2] - 20, R[1] + 36, 'Result · replaying', { size: 20, align: 'right', fill: 'rgba(10,10,20,0.85)', dot: C.lime }));
+    withA(ctx, win(t, S(40), S(41) + 1.5), () => pill(ctx, R[0] + R[2] - 20, R[1] + 36, 'Result · replaying', { size: 20, align: 'right', fill: 'rgba(255,255,255,0.94)', dot: C.lime }));
   });
 }
 
@@ -343,11 +343,11 @@ function sPolish(ctx, t) {
       const d = R[2] * lerp(1, 0.5 + 0.25 * Math.sin((t - S(44)) * 1.3), cmp);
       ctx.save(); ctx.beginPath(); ctx.rect(R[0], R[1], d, R[3]); ctx.clip(); frameInto(ctx, 4, R[0], R[1], R[2], R[3], draw, { shadow: false }); ctx.restore();
       ctx.fillStyle = '#fff'; ctx.fillRect(R[0] + d - 2, R[1], 4, R[3]);
-      withA(ctx, cmp, () => { pill(ctx, R[0] + 20, R[1] + 40, 'Original', { size: 22, fill: 'rgba(0,0,0,0.7)' }); pill(ctx, R[0] + R[2] - 20, R[1] + 40, 'Filtered', { size: 22, align: 'right', fill: 'rgba(0,0,0,0.7)', dot: C.lime }); });
+      withA(ctx, cmp, () => { pill(ctx, R[0] + 20, R[1] + 40, 'Original', { size: 22, fill: 'rgba(255,255,255,0.94)' }); pill(ctx, R[0] + R[2] - 20, R[1] + 40, 'Filtered', { size: 22, align: 'right', fill: 'rgba(255,255,255,0.94)', dot: C.lime }); });
     }
     const filters = ['None', 'Clean contrast', 'Warm film', 'Mono'];
     let x = 560;
-    filters.forEach((f, i) => { const on = applied ? i === 1 : i === 0; const w = pill(ctx, x, 900, f, { size: 24, fill: on ? 'rgba(200,255,60,0.15)' : 'rgba(255,255,255,0.05)', stroke: on ? rgba(C.lime, 0.7) : undefined, dot: on ? C.lime : undefined }); x += w + 20; });
+    filters.forEach((f, i) => { const on = applied ? i === 1 : i === 0; const w = pill(ctx, x, 900, f, { size: 24, fill: on ? 'rgba(20,160,110,0.15)' : 'rgba(23,21,28,0.05)', stroke: on ? rgba(C.lime, 0.7) : undefined, dot: on ? C.lime : undefined }); x += w + 20; });
     if (t < f0 + 1.6) { const [cx, cy] = path(t, [[f0, 1500, 1040], [f0 + 0.9, 845, 905], [f0 + 1.6, 845, 905]]); clickRing(ctx, 845, 900, t, f0 + 1.0, C.lime); cursor(ctx, cx, cy, 1.1, t > f0 + 0.95 && t < f0 + 1.15 ? 1 : 0); }
     chip(ctx, 'Product still clear & natural', 960, 990, t, WT(44, 'clear'), { size: 26 });
   });
@@ -369,17 +369,17 @@ function sPolish(ctx, t) {
     // clip strip
     const y = 780;
     [[460, 'Clip A · Dashboard', P.brand], [1000, 'Clip B · Assistant', '#14b8a6']].forEach(([x, n, c]) => { rrect(ctx, x, y, 460, 70, 12); ctx.fillStyle = rgba(c, 0.5); ctx.fill(); txt(ctx, n, x + 20, y + 44, { size: 22, weight: 650, fam: BODY }); });
-    at(ctx, 960, y + 35, 1, () => { rrect(ctx, -60, -26, 120, 52, 12); ctx.fillStyle = C.ink; ctx.fill(); txt(ctx, sel, 0, 8, { size: 20, weight: 750, fam: BODY, color: '#111', align: 'center' }); });
+    at(ctx, 960, y + 35, 1, () => { rrect(ctx, -60, -26, 120, 52, 12); ctx.fillStyle = C.ink; ctx.fill(); txt(ctx, sel, 0, 8, { size: 20, weight: 750, fam: BODY, color: '#ffffff', align: 'center' }); });
     // curve + options
     ['Cut', 'Crossfade', 'Slide', 'Spin 720°'].forEach((o, i) => {
       const on = o.startsWith(sel), bad = o.startsWith('Spin');
-      pill(ctx, 120, 220 + i * 74, o, { size: 22, fill: on ? 'rgba(47,224,255,0.15)' : 'rgba(255,255,255,0.04)', stroke: on ? rgba(C.cyan, 0.7) : undefined, dot: on ? (bad ? C.red : C.cyan) : undefined });
+      pill(ctx, 120, 220 + i * 74, o, { size: 22, fill: on ? 'rgba(217,70,143,0.15)' : 'rgba(23,21,28,0.04)', stroke: on ? rgba(C.cyan, 0.7) : undefined, dot: on ? (bad ? C.red : C.cyan) : undefined });
     });
     withA(ctx, A(t, WT(46, 'distracting'), 0.4), () => { ctx.fillStyle = C.red; ctx.fillRect(120, 220 + 3 * 74 - 2, 190, 4); txt(ctx, 'distracting', 120, 220 + 3 * 74 + 50, { size: 20, weight: 600, fam: BODY, color: C.red }); });
     withA(ctx, A(t, WT(46, 'controlled'), 0.5), () => {
       const gx = 1530, gy = 230, gw = 280, gh = 160;
       sectionLabel(ctx, 'Ease in-out · 0.6 s', gx, gy - 14);
-      ctx.strokeStyle = 'rgba(255,255,255,0.15)'; ctx.strokeRect(gx, gy, gw, gh);
+      ctx.strokeStyle = 'rgba(23,21,28,0.15)'; ctx.strokeRect(gx, gy, gw, gh);
       ctx.strokeStyle = C.cyan; ctx.lineWidth = 3; ctx.beginPath(); for (let i = 0; i <= 40; i++) ctx.lineTo(gx + i / 40 * gw, gy + gh - E.inOut(i / 40) * gh); ctx.stroke();
       const kk = clamp((lt - 1.2) / 0.6); ctx.beginPath(); ctx.arc(gx + kk * gw, gy + gh - E.inOut(kk) * gh, 8, 0, 7); ctx.fillStyle = C.lime; ctx.fill();
       chip(ctx, 'Checked in playback', gx + 140, gy + 240, t, WT(46, 'playback'), { size: 20 });
@@ -404,22 +404,22 @@ function sExport(ctx, t) {
     kicker(ctx, 'Render settings', t, S(49), { y: 92 });
     const verify = A(t, S(51) + 0.3, 0.9, E.inOut);
     const x = lerp(510, 150, verify), y = 170, w = 900, h = 760;
-    card(ctx, x, y, w, h, { fill: '#12121d', r: 26 });
+    card(ctx, x, y, w, h, { fill: '#ffffff', r: 26 });
     txt(ctx, 'Render settings', x + 50, y + 80, { size: 40, weight: 850 });
     const rows = [['Format', 'MP4 · H.264'], ['Frame rate', '30 fps'], ['Resolution', null]];
     rows.forEach(([a, b], i) => {
       const yy = y + 160 + i * 100;
       txt(ctx, a, x + 50, yy + 36, { size: 24, weight: 500, fam: BODY, color: C.dim });
-      rrect(ctx, x + 330, yy, 520, 60, 12); ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fill(); ctx.strokeStyle = C.line; ctx.stroke();
+      rrect(ctx, x + 330, yy, 520, 60, 12); ctx.fillStyle = 'rgba(23,21,28,0.06)'; ctx.fill(); ctx.strokeStyle = C.line; ctx.stroke();
       const val = b || (t > WT(50, 'selecting') ? 'Native 4K · 3840 × 2160' : '1080p · 1920 × 1080');
       txt(ctx, val, x + 354, yy + 39, { size: 24, weight: 650, fam: BODY, color: !b && t > WT(50, 'selecting') ? C.lime : C.ink });
       if (!b) txt(ctx, '▾', x + 820, yy + 39, { size: 22, weight: 600, fam: BODY, color: C.dim, align: 'right' });
     });
     // render button + progress
     const rb = y + 520, rStart = EN(50) - 0.2, rp = clamp((t - rStart) / 3.0);
-    rrect(ctx, x + 50, rb, 800, 74, 37); ctx.fillStyle = t > rStart ? 'rgba(255,255,255,0.08)' : C.lime; ctx.fill();
+    rrect(ctx, x + 50, rb, 800, 74, 37); ctx.fillStyle = t > rStart ? 'rgba(23,21,28,0.08)' : C.lime; ctx.fill();
     if (t > rStart) { rrect(ctx, x + 50, rb, 800 * E.inOut(rp), 74, 37); ctx.fillStyle = C.lime; ctx.fill(); }
-    txt(ctx, t < rStart ? 'Render' : rp < 1 ? `Rendering… ${Math.round(rp * 100)}%` : 'Rendered', x + 450, rb + 48, { size: 28, weight: 800, fam: BODY, color: '#0b0b12', align: 'center' });
+    txt(ctx, t < rStart ? 'Render' : rp < 1 ? `Rendering… ${Math.round(rp * 100)}%` : 'Rendered', x + 450, rb + 48, { size: 28, weight: 800, fam: BODY, color: '#ffffff', align: 'center' });
     clickRing(ctx, x + 450, rb + 37, t, rStart, C.lime);
     txt(ctx, 'output_native4k.mp4', x + 50, y + 680, { size: 22, weight: 500, fam: MONO, color: C.faint });
     // dropdown
@@ -428,9 +428,9 @@ function sExport(ctx, t) {
     const hov = t < WT(50, 'native') - 0.3 ? 1 : 3;
     if (dk > 0) withA(ctx, dk, () => {
       const yy = y + 160 + 2 * 100 + 70;
-      card(ctx, x + 330, yy, 520, 4 * 62 + 16, { fill: '#1d1d2c', r: 14 });
+      card(ctx, x + 330, yy, 520, 4 * 62 + 16, { fill: '#ffffff', r: 14 });
       opts.forEach((o, i) => {
-        if (i === hov) { rrect(ctx, x + 338, yy + 8 + i * 62, 504, 56, 10); ctx.fillStyle = i === 3 ? 'rgba(200,255,60,0.16)' : 'rgba(255,255,255,0.07)'; ctx.fill(); }
+        if (i === hov) { rrect(ctx, x + 338, yy + 8 + i * 62, 504, 56, 10); ctx.fillStyle = i === 3 ? 'rgba(20,160,110,0.16)' : 'rgba(23,21,28,0.07)'; ctx.fill(); }
         txt(ctx, o, x + 360, yy + 45 + i * 62, { size: 23, weight: i === 3 ? 750 : 550, fam: BODY, color: i === 3 ? C.lime : C.ink });
       });
       const [cx, cy] = path(t, [[WT(49, 'resolution'), x + 700, y + 400], [WT(49, 'resolution') + 0.5, x + 700, yy + 8 + 62 + 28], [WT(50, 'native') - 0.3, x + 700, yy + 8 + 62 + 28], [WT(50, 'native') + 0.4, x + 700, yy + 8 + 3 * 62 + 28]]);
@@ -439,7 +439,7 @@ function sExport(ctx, t) {
     // verification panel
     if (verify > 0) withA(ctx, verify, () => {
       const vx = 1110, vy = 170;
-      card(ctx, vx, vy, 660, 760, { fill: '#0e0e16', stroke: rgba(C.cyan, 0.4), r: 26 });
+      card(ctx, vx, vy, 660, 760, { fill: '#fdfcfa', stroke: rgba(C.cyan, 0.4), r: 26 });
       sectionLabel(ctx, 'Verify the actual file', vx + 44, vy + 60, C.cyan);
       txt(ctx, '$ inspect output_native4k.mp4', vx + 44, vy + 130, { size: 22, weight: 500, fam: MONO, color: C.dim });
       const v0 = WT(51, 'dimensions') - 0.6;
@@ -465,8 +465,8 @@ function sExport(ctx, t) {
     ctx.save(); ctx.beginPath(); ctx.arc(lx, ly, rr, 0, 7); ctx.clip();
     const sw = (rr * 2) / z * (W / R[2]);
     ctx.drawImage(oc, fx - sw / 2, fy - sw / 2, sw, sw, lx - rr, ly - rr, rr * 2, rr * 2); ctx.restore();
-    ctx.beginPath(); ctx.arc(lx, ly, rr, 0, 7); ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.stroke();
-    ctx.save(); ctx.translate(lx, ly); ctx.rotate(0.8); rrect(ctx, rr, -14, 90, 28, 12); ctx.fillStyle = '#fff'; ctx.fill(); ctx.restore();
+    ctx.beginPath(); ctx.arc(lx, ly, rr, 0, 7); ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.stroke();
+    ctx.save(); ctx.translate(lx, ly); ctx.rotate(0.8); rrect(ctx, rr, -14, 90, 28, 12); ctx.fillStyle = C.ink; ctx.fill(); ctx.restore();
     [['Text', 'text'], ['Fine lines', 'fine'], ['Graphic details', 'graphic']].forEach(([s, w], i) => chip(ctx, s, 1500, 300 + i * 110, t, WT(52, w) - 0.1, { align: 'left', size: 30 }));
   });
   // prompt → render
@@ -474,8 +474,8 @@ function sExport(ctx, t) {
   withA(ctx, A(t, p0, 0.5), () => {
     const k = A(t, p0 + 0.3, 3.5, E.inOut);
     txt(ctx, 'Initial prompt', 300, 470, { size: 44, weight: 850, color: C.violet }); txt(ctx, 'Finished render', 1620, 470, { size: 44, weight: 850, color: C.lime, align: 'right' });
-    ctx.fillStyle = 'rgba(255,255,255,0.1)'; ctx.fillRect(300, 560, 1320, 6); ctx.fillStyle = gradText(ctx, 300, 1620, C.violet, C.lime); ctx.fillRect(300, 560, 1320 * k, 6);
-    ['Generate', 'Canvas', 'Timeline', 'Agent', 'Polish', 'Export'].forEach((s, i) => { const x = 300 + i * 264, on = k * 1320 >= i * 264 - 1; ctx.beginPath(); ctx.arc(x, 563, 14, 0, 7); ctx.fillStyle = on ? C.ink : '#2a2a3a'; ctx.fill(); txt(ctx, s, x, 630, { size: 24, weight: 600, fam: BODY, align: 'center', color: on ? C.ink : C.faint }); });
+    ctx.fillStyle = 'rgba(23,21,28,0.1)'; ctx.fillRect(300, 560, 1320, 6); ctx.fillStyle = gradText(ctx, 300, 1620, C.violet, C.lime); ctx.fillRect(300, 560, 1320 * k, 6);
+    ['Generate', 'Canvas', 'Timeline', 'Agent', 'Polish', 'Export'].forEach((s, i) => { const x = 300 + i * 264, on = k * 1320 >= i * 264 - 1; ctx.beginPath(); ctx.arc(x, 563, 14, 0, 7); ctx.fillStyle = on ? C.ink : '#ddd8cf'; ctx.fill(); txt(ctx, s, x, 630, { size: 24, weight: 600, fam: BODY, align: 'center', color: on ? C.ink : C.faint }); });
     ctx.beginPath(); ctx.arc(300 + 1320 * k, 563, 22, 0, 7); ctx.fillStyle = C.lime; ctx.fill();
   });
 }
