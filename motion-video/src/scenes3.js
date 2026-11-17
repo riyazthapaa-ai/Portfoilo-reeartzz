@@ -85,7 +85,7 @@ function sUses(ctx, t) {
 // 15 ─ Price recap (373.5 – 386.7)
 function sPrice(ctx, t) {
   kicker(ctx, 'Price check (estimate)', t, S(60));
-  say(ctx, 'A 30-second sequence', 270, t, WT(60, '30') - 0.1, { size: 84, weight: 900 });
+  say(ctx, 'A 30-second 4K MG video', 270, t, WT(60, '30') - 0.1, { size: 84, weight: 900 });
   costEq(ctx, W / 2, 560, t, WT(60, 'six'), WT(60, '30') + 0.3, WT(60, 'dollar') - 0.2);
   const k = A(t, WT(60, 'actual'), 0.6, E.expo);
   withA(ctx, k, () => {

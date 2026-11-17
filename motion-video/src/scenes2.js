@@ -1,17 +1,17 @@
 // Scenes 7-12: cost, canvas editing, timeline, agent instructions, polish, export.
 
-// $0.06 × 30 s ≈ $1.80 equation, centered at (cx, cy), each block keyed to its own time
+// $0.05 × 30 s = $1.50 equation, centered at (cx, cy), each block keyed to its own time
 function costEq(ctx, cx, cy, t, t1, t2, t3) {
-  const blocks = [[-620, '$0.06', 'per second', t1, C.ink], [0, '30 s', 'sequence', t2, C.ink], [620, '$1.80', 'approx. total', t3, C.lime]];
+  const blocks = [[-620, '$0.05', 'per second', t1, C.ink], [0, '30 s', 'any resolution, incl. 4K', t2, C.ink], [620, '$1.50', '30-second 4K video', t3, C.lime]];
   blocks.forEach(([dx, big, small, t0, col], i) => {
     const k = A(t, t0, 0.6, E.back); if (k <= 0) return;
     at(ctx, cx + dx, cy, 0.75 + 0.25 * k, () => withA(ctx, clamp(k * 1.5), () => {
       card(ctx, -250, -150, 500, 300, { fill: i === 2 ? 'rgba(20,160,110,0.07)' : 'rgba(23,21,28,0.045)', stroke: i === 2 ? rgba(C.lime, 0.5) : C.line, r: 30 });
-      const s = i === 2 ? '$' + (1.8 * E.out(prog(t, t0, 1.3))).toFixed(2) : big;
+      const s = i === 2 ? '$' + (1.5 * E.out(prog(t, t0, 1.3))).toFixed(2) : big;
       txt(ctx, s, 0, 40, { size: 120, weight: 900, align: 'center', color: col, ls: -4 });
       txt(ctx, small, 0, 100, { size: 26, weight: 600, fam: BODY, align: 'center', color: C.dim });
     }));
-    if (i > 0) withA(ctx, A(t, t0 - 0.1, 0.4), () => txt(ctx, i === 1 ? '×' : '≈', cx + dx - 310, cy + 30, { size: 90, weight: 300, fam: BODY, align: 'center', color: C.faint }));
+    if (i > 0) withA(ctx, A(t, t0 - 0.1, 0.4), () => txt(ctx, i === 1 ? '×' : '=', cx + dx - 310, cy + 30, { size: 90, weight: 300, fam: BODY, align: 'center', color: C.faint }));
   });
 }
 
