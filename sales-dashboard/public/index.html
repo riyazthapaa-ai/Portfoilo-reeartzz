@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales dashboard</title>
+  <link rel="icon" href="/_gw/icon">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Sales dashboard</h1>
+      <span class="period-label" id="periodLabel"></span>
+    </div>
+    <div class="filters">
+      <div class="seg" role="group" aria-label="Period">
+        <button type="button" data-preset="today">Today</button>
+        <button type="button" data-preset="week">Week</button>
+        <button type="button" data-preset="month" class="on">Month</button>
+        <button type="button" data-preset="custom">Custom</button>
+      </div>
+      <div class="custom-range" id="customRange" hidden>
+        <input type="date" id="fromDate" aria-label="From date">
+        <span>–</span>
+        <input type="date" id="toDate" aria-label="To date">
+        <button type="button" class="btn" id="applyRange">Apply</button>
+      </div>
+      <label class="select">
+        <span>Funnel</span>
+        <select id="funnel"><option value="all">All funnels</option></select>
+      </label>
+      <button type="button" class="btn ghost" id="openSettings">Rep plans</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="error-banner" id="error" hidden></div>
+    <section class="kpis" id="kpis" aria-label="Key figures"></section>
+
+    <div class="empty card" id="empty" hidden>
+      <div class="empty-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="48" height="48"><rect x="6" y="26" width="8" height="14" rx="2"/><rect x="20" y="18" width="8" height="22" rx="2"/><rect x="34" y="10" width="8" height="30" rx="2"/></svg>
+      </div>
+      <h2>No deals in this period</h2>
+      <p>Nothing was created or won in <b id="emptyPeriod"></b><span id="emptyFunnel"></span>. Try a wider period or another funnel.</p>
+    </div>
+
+    <div class="grid" id="content">
+      <section class="card" aria-labelledby="funnelTitle">
+        <div class="card-head">
+          <h2 id="funnelTitle">Deal funnel</h2>
+          <div class="seg small" role="group" aria-label="Funnel mode">
+            <button type="button" data-mode="count" class="on">Count</button>
+            <button type="button" data-mode="amount">Amount</button>
+          </div>
+        </div>
+        <p class="hint">Deals created in the period, by their current stage. Click a stage to see its deals.</p>
+        <div id="funnelBody"></div>
+      </section>
+
+      <section class="card" aria-labelledby="repsTitle">
+        <div class="card-head"><h2 id="repsTitle">Reps: plan vs fact</h2></div>
+        <p class="hint">Fact = won deals closed in the period. Plan = monthly plan prorated to the elapsed days. Below 90% is highlighted.</p>
+        <div class="table-wrap">
+          <table class="reps">
+            <thead><tr><th>Rep</th><th class="num">Plan</th><th class="num">Fact</th><th class="num">%</th></tr></thead>
+            <tbody id="repsBody"></tbody>
+            <tfoot><tr><th>Total</th><th class="num" id="planTotal"></th><th class="num" id="factTotal"></th><th class="num" id="pctTotal"></th></tr></tfoot>
+          </table>
+        </div>
+      </section>
+
+      <section class="card wide" aria-labelledby="chartTitle">
+        <div class="card-head">
+          <h2 id="chartTitle">Revenue by day</h2>
+          <div class="legend"><span class="sw bar"></span>Daily revenue <span class="sw line"></span>Running total</div>
+        </div>
+        <div id="chart" class="chart"></div>
+      </section>
+    </div>
+  </main>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <div><h2 id="drawerTitle"></h2><p class="hint" id="drawerSub"></p></div>
+        <button type="button" class="icon-btn" data-close aria-label="Close">×</button>
+      </div>
+      <div class="table-wrap">
+        <table class="deals">
+          <thead><tr><th>Deal</th><th>Stage</th><th>Rep</th><th class="num">Amount</th><th>Created</th><th>Closed</th></tr></thead>
+          <tbody id="drawerBody"></tbody>
+        </table>
+      </div>
+      <button type="button" class="btn ghost" id="moreDeals" hidden>Show more</button>
+    </div>
+  </aside>
+
+  <aside class="drawer" id="settings" aria-hidden="true">
+    <form class="drawer-panel narrow" id="settingsForm" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="drawer-head">
+        <div><h2 id="settingsTitle">Monthly plans</h2><p class="hint">Sales plan per rep for one calendar month. Stored by this app, not in the CRM.</p></div>
+        <button type="button" class="icon-btn" data-close aria-label="Close">×</button>
+      </div>
+      <div id="planInputs" class="plan-inputs"></div>
+      <div class="form-actions">
+        <span class="hint" id="settingsStatus"></span>
+        <button type="submit" class="btn">Save plans</button>
+      </div>
+    </form>
+  </aside>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
