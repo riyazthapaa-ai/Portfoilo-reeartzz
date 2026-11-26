@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leads by rep</title>
+  <link rel="icon" href="/_gw/icon">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <nav class="tabs" aria-label="Views"><a href="/">Sales</a><a href="/leads" aria-current="page">Leads</a></nav>
+      <h1>Leads by rep</h1>
+      <span class="period-label" id="periodLabel"></span>
+    </div>
+    <div class="filters">
+      <label class="select">
+        <span>Rep</span>
+        <select id="rep"></select>
+      </label>
+      <div class="seg" role="group" aria-label="Period">
+        <button type="button" data-preset="today">Today</button>
+        <button type="button" data-preset="week" class="on">Week</button>
+        <button type="button" data-preset="month">Month</button>
+        <button type="button" data-preset="custom">Custom</button>
+      </div>
+      <div class="custom-range" id="customRange" hidden>
+        <input type="date" id="fromDate" aria-label="From date">
+        <span>–</span>
+        <input type="date" id="toDate" aria-label="To date">
+        <button type="button" class="btn" id="applyRange">Apply</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="error-banner" id="error" hidden></div>
+    <div class="rep-hero">
+      <div class="avatar" id="avatar" aria-hidden="true"></div>
+      <div><h2 id="repName"></h2><p id="repSub"></p></div>
+    </div>
+    <section class="kpis" id="kpis" aria-label="Lead figures"></section>
+
+    <div class="empty card" id="empty" hidden>
+      <div class="empty-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="17" r="8"/><path d="M9 41c2-8 8-12 15-12s13 4 15 12"/></svg>
+      </div>
+      <h2>No leads in this period</h2>
+      <p><b id="emptyRep"></b> has no leads created in <b id="emptyPeriod"></b>. Try a wider period or another rep.</p>
+    </div>
+
+    <div class="grid" id="content">
+      <section class="card" aria-labelledby="statusTitle">
+        <div class="card-head"><h2 id="statusTitle">By status</h2></div>
+        <p class="hint">Click a status to filter the list below.</p>
+        <div id="statusBody"></div>
+      </section>
+      <section class="card" aria-labelledby="sourceTitle">
+        <div class="card-head"><h2 id="sourceTitle">By source</h2></div>
+        <p class="hint">Where this rep's leads came from. Click to filter.</p>
+        <div id="sourceBody"></div>
+      </section>
+      <section class="card wide" aria-labelledby="listTitle">
+        <div class="card-head">
+          <h2 id="listTitle">Leads</h2>
+          <div class="chips"><span class="hint" id="listCount"></span><button type="button" class="chip" id="clearFilter" hidden>Clear filter ×</button></div>
+        </div>
+        <div class="table-wrap">
+          <table class="leads-table">
+            <thead><tr><th>Lead</th><th>Status</th><th>Source</th><th class="num">Potential</th><th>Created</th></tr></thead>
+            <tbody id="leadsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <script src="/leads.js" type="module"></script>
+</body>
+</html>

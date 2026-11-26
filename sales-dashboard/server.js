@@ -8,6 +8,7 @@ import { createClient, VibeError } from './lib/vibe.js';
 import { computeDashboard, stageDirectoryId } from './lib/aggregate.js';
 import { InputError, parseCategory, parsePeriod } from './lib/period.js';
 import { createPlanStore } from './lib/plans.js';
+import { computeLeads, resolveRep } from './lib/leads.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 
@@ -45,7 +46,11 @@ async function loadMeta() {
   const stageLists = await Promise.all(categories.map((c) =>
     vibe.listAll('/statuses', { filter: { entityId: stageDirectoryId(c.id) } })));
   const stagesByCategory = Object.fromEntries(categories.map((c, i) => [c.id, stageLists[i]]));
-  const value = { portal: me.data?.portal || null, categories, stagesByCategory, users };
+  const [leadStatuses, leadSources] = await Promise.all([
+    vibe.listAll('/statuses', { filter: { entityId: 'STATUS' } }),
+    vibe.listAll('/statuses', { filter: { entityId: 'SOURCE' } }),
+  ]);
+  const value = { portal: me.data?.portal || null, categories, stagesByCategory, users, leadStatuses, leadSources };
   metaCache = { at: Date.now(), value };
   return value;
 }
@@ -71,10 +76,30 @@ async function dashboard(query) {
   };
 }
 
+const LEAD_SELECT = ['id', 'title', 'name', 'lastName', 'companyTitle', 'stageId', 'sourceId', 'opportunity', 'currencyId',
+  'assignedById', 'createdTime'];
+
+async function leadsReport(query) {
+  const period = parsePeriod({ preset: query.get('preset') || 'week', from: query.get('from'), to: query.get('to'), tz: query.get('tz') });
+  const rawRep = query.get('rep');
+  if (rawRep && rawRep !== 'all' && !/^\d{1,9}$/.test(rawRep)) throw new InputError('rep must be a numeric user id or "all"');
+  const meta = await loadMeta();
+  const repId = resolveRep(rawRep, meta.users);
+  const filter = { createdTime: { $gte: new Date(period.from).toISOString(), $lte: new Date(period.to).toISOString() } };
+  if (repId !== null) filter.assignedById = repId;
+  const leads = await vibe.listAll('/leads', { filter, select: LEAD_SELECT });
+  return {
+    portal: meta.portal,
+    ...computeLeads({ leads, period, repId, statuses: meta.leadStatuses, sources: meta.leadSources, users: meta.users }),
+  };
+}
+
 const STATIC = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
   '/styles.css': ['styles.css', 'text/css; charset=utf-8'],
+  '/leads': ['leads.html', 'text/html; charset=utf-8'],
+  '/leads.js': ['leads.js', 'text/javascript; charset=utf-8'],
 };
 
 function send(res, status, body, type = 'application/json; charset=utf-8') {
@@ -115,6 +140,7 @@ const server = createServer(async (req, res) => {
         plans: await plans.load(),
       });
     }
+    if (req.method === 'GET' && url.pathname === '/api/leads') return send(res, 200, await leadsReport(url.searchParams));
     if (req.method === 'GET' && url.pathname === '/api/dashboard') return send(res, 200, await dashboard(url.searchParams));
     if (req.method === 'PUT' && url.pathname === '/api/plans') {
       const saved = await plans.save((await readJson(req)).plans);
