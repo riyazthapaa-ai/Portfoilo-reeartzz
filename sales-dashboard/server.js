@@ -9,6 +9,7 @@ import { computeDashboard, stageDirectoryId } from './lib/aggregate.js';
 import { InputError, parseCategory, parsePeriod } from './lib/period.js';
 import { createPlanStore } from './lib/plans.js';
 import { computeLeads, resolveRep } from './lib/leads.js';
+import { computeTasks } from './lib/tasks.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 
@@ -38,7 +39,7 @@ async function loadMeta() {
   const [me, cats, users] = await Promise.all([
     vibe.get('/me'),
     vibe.get('/deal-categories'),
-    vibe.listAll('/users', { filter: { active: true }, select: ['id', 'name', 'lastName'] }),
+    vibe.listAll('/users', { filter: { active: true }, select: ['id', 'name', 'lastName', 'departmentId'] }),
   ]);
   const categories = [{ id: 0, name: 'General', sort: -1 },
     ...(cats.data || []).filter((c) => Number(c.id) !== 0).map((c) => ({ id: Number(c.id), name: c.name, sort: c.sort ?? 0 }))];
@@ -46,11 +47,12 @@ async function loadMeta() {
   const stageLists = await Promise.all(categories.map((c) =>
     vibe.listAll('/statuses', { filter: { entityId: stageDirectoryId(c.id) } })));
   const stagesByCategory = Object.fromEntries(categories.map((c, i) => [c.id, stageLists[i]]));
-  const [leadStatuses, leadSources] = await Promise.all([
+  const [leadStatuses, leadSources, departments] = await Promise.all([
     vibe.listAll('/statuses', { filter: { entityId: 'STATUS' } }),
     vibe.listAll('/statuses', { filter: { entityId: 'SOURCE' } }),
+    vibe.listAll('/departments', { paging: 'offset' }),
   ]);
-  const value = { portal: me.data?.portal || null, categories, stagesByCategory, users, leadStatuses, leadSources };
+  const value = { portal: me.data?.portal || null, categories, stagesByCategory, users, leadStatuses, leadSources, departments };
   metaCache = { at: Date.now(), value };
   return value;
 }
@@ -94,12 +96,27 @@ async function leadsReport(query) {
   };
 }
 
+const TASK_SELECT = ['id', 'title', 'status', 'responsibleId', 'createdDate', 'deadline', 'closedDate'];
+
+async function tasksReport(query) {
+  const period = parsePeriod({ preset: query.get('preset') || 'month', from: query.get('from'), to: query.get('to'), tz: query.get('tz') });
+  const meta = await loadMeta();
+  const range = { $gte: new Date(period.from).toISOString(), $lte: new Date(period.to).toISOString() };
+  const tasks = await vibe.listAll('/tasks', { filter: { createdDate: range }, select: TASK_SELECT });
+  return {
+    portal: meta.portal,
+    ...computeTasks({ tasks, period, departments: meta.departments, users: meta.users }),
+  };
+}
+
 const STATIC = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
   '/styles.css': ['styles.css', 'text/css; charset=utf-8'],
   '/leads': ['leads.html', 'text/html; charset=utf-8'],
   '/leads.js': ['leads.js', 'text/javascript; charset=utf-8'],
+  '/tasks': ['tasks.html', 'text/html; charset=utf-8'],
+  '/tasks.js': ['tasks.js', 'text/javascript; charset=utf-8'],
 };
 
 function send(res, status, body, type = 'application/json; charset=utf-8') {
@@ -140,6 +157,7 @@ const server = createServer(async (req, res) => {
         plans: await plans.load(),
       });
     }
+    if (req.method === 'GET' && url.pathname === '/api/tasks') return send(res, 200, await tasksReport(url.searchParams));
     if (req.method === 'GET' && url.pathname === '/api/leads') return send(res, 200, await leadsReport(url.searchParams));
     if (req.method === 'GET' && url.pathname === '/api/dashboard') return send(res, 200, await dashboard(url.searchParams));
     if (req.method === 'PUT' && url.pathname === '/api/plans') {

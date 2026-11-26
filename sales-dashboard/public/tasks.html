@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task completion</title>
+  <link rel="icon" href="/_gw/icon">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <nav class="tabs" aria-label="Views"><a href="/">Sales</a><a href="/leads">Leads</a><a href="/tasks" aria-current="page">Tasks</a></nav>
+      <h1>Task completion</h1>
+      <span class="period-label" id="periodLabel"></span>
+    </div>
+    <div class="filters">
+      <div class="seg" role="group" aria-label="Period">
+        <button type="button" data-preset="today">Today</button>
+        <button type="button" data-preset="week">Week</button>
+        <button type="button" data-preset="month" class="on">Month</button>
+        <button type="button" data-preset="custom">Custom</button>
+      </div>
+      <div class="custom-range" id="customRange" hidden>
+        <input type="date" id="fromDate" aria-label="From date">
+        <span>–</span>
+        <input type="date" id="toDate" aria-label="To date">
+        <button type="button" class="btn" id="applyRange">Apply</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="error-banner" id="error" hidden></div>
+    <section class="kpis" id="kpis" aria-label="Team task figures"></section>
+
+    <div class="empty card" id="empty" hidden>
+      <div class="empty-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="48" height="48"><rect x="9" y="8" width="30" height="34" rx="4"/><path d="M16 22l5 5 11-11"/></svg>
+      </div>
+      <h2>No tasks in this period</h2>
+      <p>No tasks were created in <b id="emptyPeriod"></b>. Try a wider period.</p>
+    </div>
+
+    <div id="content">
+      <section class="card" aria-labelledby="deptTitle" style="margin-bottom:16px">
+        <div class="card-head"><h2 id="deptTitle">Completion rate by department</h2></div>
+        <p class="hint">Tasks created in the period, grouped by the responsible person's department. Click a department to see its tasks.</p>
+        <div class="note" id="singleNote" hidden></div>
+        <div class="dept-head" aria-hidden="true"><span>Department</span><span></span><span>Rate</span><span>Done</span><span>Overdue</span></div>
+        <div id="deptBody"></div>
+      </section>
+
+      <section class="card" aria-labelledby="listTitle">
+        <div class="card-head">
+          <h2 id="listTitle">Tasks</h2>
+          <div class="chips"><span class="hint" id="listCount"></span><button type="button" class="chip" id="clearFilter" hidden>Show all ×</button></div>
+        </div>
+        <div class="table-wrap">
+          <table class="leads-table">
+            <thead><tr><th>Task</th><th>Responsible</th><th>Status</th><th>Deadline</th><th>Closed</th></tr></thead>
+            <tbody id="taskBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+  <script src="/tasks.js" type="module"></script>
+</body>
+</html>

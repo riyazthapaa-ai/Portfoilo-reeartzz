@@ -182,3 +182,31 @@ tfoot th { color: var(--text); border-bottom: 0; }
 .leads-table a { color: var(--accent-strong); text-decoration: none; font-weight: 600; }
 .leads-table a:hover { text-decoration: underline; }
 .stage.active { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent-strong); }
+
+/* tasks page */
+.dept { display: grid; grid-template-columns: minmax(120px, 220px) 1fr 70px 110px 90px; gap: 14px; align-items: center;
+  padding: 10px 8px; border-radius: 8px; border: 0; background: none; width: 100%; text-align: left; cursor: pointer; }
+.dept:hover { background: var(--accent-soft); }
+.dept.active { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--accent-strong); }
+.dept + .dept { border-top: 1px solid var(--line); }
+.dept .name b { display: block; }
+.dept .name span { color: var(--muted); font-size: 12px; }
+.dept .track { background: var(--bg); border-radius: 6px; height: 22px; overflow: hidden; position: relative; }
+.dept .fill { height: 100%; border-radius: 6px; }
+.dept .rate { font-size: 20px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.dept .meta { color: var(--muted); font-size: 12px; text-align: right; }
+.dept .od { font-size: 12px; text-align: right; color: var(--muted); }
+.dept .od.bad { color: var(--bad); font-weight: 700; }
+.lvl-good { background: var(--good); } .lvl-mid { background: #ffa900; } .lvl-bad { background: var(--bad); }
+.dept-head { display: grid; grid-template-columns: minmax(120px, 220px) 1fr 70px 110px 90px; gap: 14px; padding: 0 8px 6px;
+  color: var(--muted); font-size: 12px; font-weight: 600; }
+.dept-head span:nth-child(n+3) { text-align: right; }
+.flag { font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; margin-left: 6px; }
+.flag.overdue { background: var(--bad-soft); color: var(--bad); }
+.flag.late { background: #fff6e5; color: #b26b00; }
+.note { background: var(--accent-soft); color: var(--accent-strong); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 16px; font-size: 13px; }
+.note[hidden] { display: none; }
+@media (max-width: 720px) {
+  .dept, .dept-head { grid-template-columns: 1fr 60px; }
+  .dept .track, .dept .meta, .dept .od, .dept-head span:nth-child(2), .dept-head span:nth-child(4), .dept-head span:nth-child(5) { display: none; }
+}

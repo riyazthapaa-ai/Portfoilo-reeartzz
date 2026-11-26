@@ -60,9 +60,19 @@ export function createClient({ baseUrl, apiKey, fetchImpl = globalThis.fetch, ti
   /**
    * Collects every row of a list endpoint by walking an id cursor
    * (sort by id ascending, filter[>id]=<last id>) until hasMore is false.
+   * Endpoints that accept no sort (e.g. departments) use plain offset paging.
    */
-  async function listAll(path, { filter = {}, select, pageSize = 50, maxRows = 20_000 } = {}) {
+  async function listAll(path, { filter = {}, select, pageSize = 50, maxRows = 20_000, paging = 'cursor' } = {}) {
     const rows = [];
+    if (paging === 'offset') {
+      for (let offset = 0; ; offset += pageSize) {
+        const json = await request('GET', path, { query: { filter, select, limit: pageSize, offset } });
+        const page = Array.isArray(json.data) ? json.data : [];
+        rows.push(...page);
+        if (rows.length >= maxRows) throw new VibeError(`More than ${maxRows} rows`, { status: 422, code: 'TOO_MANY_ROWS' });
+        if (!json.meta?.hasMore || page.length === 0) return rows;
+      }
+    }
     let afterId = null;
     for (;;) {
       const f = { ...filter };

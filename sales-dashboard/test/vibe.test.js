@@ -51,3 +51,18 @@ test('toQuery flattens nested filters', () => {
   assert.equal(decodeURIComponent(toQuery({ filter: { createdAt: { $gte: 'a' }, categoryId: 3 }, select: ['id', 'amount'] })),
     'filter[createdAt][$gte]=a&filter[categoryId]=3&select=id,amount');
 });
+
+test('offset paging for endpoints without sort', async () => {
+  const urls = [];
+  const fetchImpl = async (url) => {
+    const u = new URL(url); urls.push(u);
+    const off = Number(u.searchParams.get('offset'));
+    const page = Array.from({ length: Math.max(0, Math.min(50, 70 - off)) }, (_, i) => ({ id: off + i + 1 }));
+    return { ok: true, status: 200, json: async () => ({ success: true, data: page, meta: { hasMore: off + page.length < 70 } }) };
+  };
+  const client = createClient({ baseUrl: 'https://api.test/v1', apiKey: 'k', fetchImpl });
+  const rows = await client.listAll('/departments', { paging: 'offset' });
+  assert.equal(rows.length, 70);
+  assert.equal(urls.length, 2);
+  assert.equal(urls[0].searchParams.get('sort'), null);
+});
