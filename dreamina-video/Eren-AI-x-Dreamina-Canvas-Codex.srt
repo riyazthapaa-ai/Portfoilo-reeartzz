@@ -1,0 +1,509 @@
+1
+00:00:00,000 --> 00:00:04,940
+Imagine having a product to promote, but
+instead of spending hours creating images,
+
+2
+00:00:04,960 --> 00:00:09,440
+generating video clips, organizing your
+assets and editing everything together, you
+
+3
+00:00:09,460 --> 00:00:13,780
+could simply describe your idea to an
+AI Agent and let it handle the creative
+
+4
+00:00:13,800 --> 00:00:16,110
+workflow. Sounds interesting, right?
+
+5
+00:00:16,620 --> 00:00:20,070
+Today I'm testing something that
+takes this idea even further.
+
+6
+00:00:20,420 --> 00:00:25,400
+I'm combining Dreamina Canvas with
+Codex using GPT-6 Astra to control the
+
+7
+00:00:25,420 --> 00:00:28,160
+creative workspace through
+natural language instructions.
+
+8
+00:00:28,180 --> 00:00:33,040
+The goal is to create a complete product
+advertisement, starting with just one
+
+9
+00:00:33,060 --> 00:00:35,350
+idea. And the interesting part?
+
+10
+00:00:35,540 --> 00:00:39,330
+I won't need to manually move
+everything around inside the canvas.
+
+11
+00:00:39,600 --> 00:00:43,860
+Let's see what happens. Before we start,
+let's take a quick look at Dreamina
+
+12
+00:00:43,880 --> 00:00:48,320
+Canvas. Dreamina is an AI creative
+platform and Canvas gives you a visual
+
+13
+00:00:48,340 --> 00:00:51,710
+workspace where you can manage different
+parts of your creative projects.
+
+14
+00:00:51,960 --> 00:00:55,860
+You can generate images and videos,
+organize your assets, connect creative
+
+15
+00:00:55,880 --> 00:00:59,870
+elements, build storyboards and
+arrange your content on a timeline.
+
+16
+00:01:00,380 --> 00:01:04,280
+What's interesting is that you aren't
+limited to generating isolated images or
+
+17
+00:01:04,300 --> 00:01:08,980
+clips. You can build a connected creative
+workflow inside one workspace, but we are
+
+18
+00:01:09,000 --> 00:01:12,450
+going to take this a step further
+by connecting Canvas to Codex.
+
+19
+00:01:12,760 --> 00:01:14,570
+Here's where things get interesting.
+
+20
+00:01:15,200 --> 00:01:19,280
+Dreamina provides a CLI connection that
+allows an AI coding Agent to interact
+
+21
+00:01:19,300 --> 00:01:23,620
+with Dreamina Canvas. So instead of
+manually controlling every action inside the
+
+22
+00:01:23,640 --> 00:01:26,290
+workspace, we can connect
+the Canvas to Codex.
+
+23
+00:01:26,680 --> 00:01:31,050
+First, I'm going to open the Dreamina
+website and find the Canvas CLI instructions.
+
+24
+00:01:31,560 --> 00:01:34,630
+Here we have the code snippet
+needed to connect the workspace.
+
+25
+00:01:34,920 --> 00:01:37,290
+I'll simply copy it and open Codex.
+
+26
+00:01:37,640 --> 00:01:41,580
+Now I'll paste the installation instructions
+into Codex and let it set up the
+
+27
+00:01:41,600 --> 00:01:45,340
+connection. And once the connection
+is established, we're ready to start.
+
+28
+00:01:45,360 --> 00:01:49,800
+The really interesting part is that we
+can now communicate with the creative
+
+29
+00:01:49,820 --> 00:01:52,170
+workspace using natural language.
+
+30
+00:01:52,480 --> 00:01:56,800
+Instead of manually clicking through the
+interface, we can describe what we want
+
+31
+00:01:56,820 --> 00:02:01,750
+Codex to do. Let's test it. Now I'm
+giving Codex a simple instruction.
+
+32
+00:02:02,240 --> 00:02:06,700
+I'm asking it to create a new project
+for a premium coffee advertisement and
+
+33
+00:02:06,720 --> 00:02:08,890
+organize the initial creative structure.
+
+34
+00:02:09,060 --> 00:02:14,560
+And look at this, the Agent is interacting
+with Dreamina Canvas and expanding the
+
+35
+00:02:14,580 --> 00:02:15,910
+workspace automatically.
+
+36
+00:02:16,520 --> 00:02:20,520
+What's especially interesting is that
+I'm not manually dragging nodes or moving
+
+37
+00:02:20,540 --> 00:02:25,760
+elements around. I'm simply describing the
+result I want and the Agent is handling
+
+38
+00:02:25,780 --> 00:02:26,750
+the interaction.
+
+39
+00:02:27,320 --> 00:02:32,480
+The workflow is powered by GPT-6 Astra,
+allowing us to use natural language
+
+40
+00:02:32,500 --> 00:02:34,950
+instructions to direct the creative process.
+
+41
+00:02:35,340 --> 00:02:39,530
+This changes how we can think about
+working inside a visual creative workspace.
+
+42
+00:02:40,040 --> 00:02:45,980
+Instead of manually operating every part
+of the creative idea and let the Agent
+
+43
+00:02:46,000 --> 00:02:47,170
+handle the execution.
+
+44
+00:02:47,960 --> 00:02:52,850
+For this experiment, I'm creating a short
+advertisement for a fictional premium coffee brand.
+
+45
+00:02:53,400 --> 00:02:57,400
+I want the final result to look like a
+professional commercial with cinematic
+
+46
+00:02:57,420 --> 00:03:02,970
+product shots, attractive lighting, close-up
+details and a consistent visual style.
+
+47
+00:03:03,260 --> 00:03:05,850
+Let's give the Agent our
+creative requirements.
+
+48
+00:03:06,240 --> 00:03:10,200
+The Agent can now use the connected Dreamina
+workspace to organize the creative
+
+49
+00:03:10,220 --> 00:03:12,270
+elements needed for our advertisement.
+
+50
+00:03:12,800 --> 00:03:16,200
+And because we're working through the
+same canvas, we can see how the different
+
+51
+00:03:16,220 --> 00:03:18,310
+parts of the project relate to each other.
+
+52
+00:03:18,760 --> 00:03:23,070
+One of the most interesting parts of Dreamina
+Canvas is its node-based workflow.
+
+53
+00:03:23,660 --> 00:03:27,510
+Think of nodes as individual creative
+elements that can be connected together.
+
+54
+00:03:27,760 --> 00:03:32,650
+You can have images, videos, audio, text
+and other assets inside your workspace.
+
+55
+00:03:33,120 --> 00:03:36,350
+The output of one step can
+become the input for another.
+
+56
+00:03:36,860 --> 00:03:41,020
+For example, we can start with our product
+reference image, generate a new visual
+
+57
+00:03:41,040 --> 00:03:45,110
+and then use that visual as a
+reference for another video generation.
+
+58
+00:03:45,660 --> 00:03:50,060
+This is particularly useful when you want
+multiple shots to feel like they belong
+
+59
+00:03:50,080 --> 00:03:51,710
+to the same advertisement.
+
+60
+00:03:52,200 --> 00:03:56,040
+And we can continue directing the process
+through Codex instead of manually
+
+61
+00:03:56,060 --> 00:03:58,170
+building every connection ourselves.
+
+62
+00:03:58,700 --> 00:04:03,600
+Now, something that can make or break
+a product advertisement is visual
+
+63
+00:04:03,620 --> 00:04:08,780
+consistency. You don't want one shot to
+look like a luxury commercial and the next
+
+64
+00:04:08,800 --> 00:04:10,430
+one to look completely different.
+
+65
+00:04:10,860 --> 00:04:13,950
+This is where Dreamina
+Cinema Kit becomes useful.
+
+66
+00:04:14,500 --> 00:04:19,160
+It provides different options for camera
+styles, visual aesthetics, color palettes
+
+67
+00:04:19,180 --> 00:04:20,670
+and camera movements.
+
+68
+00:04:21,180 --> 00:04:26,160
+There's also the 3D Director Console,
+which gives creators more control over 3D
+
+69
+00:04:26,180 --> 00:04:30,850
+scenes in motion. And another interesting
+feature is Analyze This Video.
+
+70
+00:04:31,280 --> 00:04:36,040
+You can provide a reference video and use
+the AI Agent to help analyze its creative
+
+71
+00:04:36,060 --> 00:04:41,370
+structure shot by shot. These tools give
+us more ways to refine the advertisement,
+
+72
+00:04:41,460 --> 00:04:44,350
+instead of relying only
+on basic text prompts.
+
+73
+00:04:44,660 --> 00:04:48,690
+Now that we've generated our creative
+assets, we need to bring everything together.
+
+74
+00:04:49,220 --> 00:04:53,510
+Dreamina Canvas includes a multi-track
+timeline where we can arrange our assets,
+
+75
+00:04:53,620 --> 00:04:56,210
+organize clips and adjust
+the pacing of the video.
+
+76
+00:04:56,400 --> 00:04:58,790
+There are also additional
+post-production tools,
+
+77
+00:04:59,300 --> 00:05:03,410
+including image upscaling, background
+removal, outpainting, object erasing,
+
+78
+00:05:03,440 --> 00:05:05,810
+subtitles and frame interpolation.
+
+79
+00:05:06,280 --> 00:05:10,920
+Another useful feature is asset management,
+which lets us access our generation
+
+80
+00:05:10,940 --> 00:05:13,670
+history and organize useful references.
+
+81
+00:05:14,500 --> 00:05:18,540
+And when the rough cut is ready, we can
+export the project to professional editing
+
+82
+00:05:18,560 --> 00:05:23,580
+software such as Premiere Pro or Final Cut
+Pro, with the editing sequence retained
+
+83
+00:05:23,600 --> 00:05:28,700
+where supported. So this isn't just about
+generating content, it's about managing
+
+84
+00:05:28,720 --> 00:05:31,270
+more of the creative process in one place.
+
+85
+00:05:31,700 --> 00:05:36,420
+And here's our final result. What I find
+particularly interesting about this
+
+86
+00:05:36,440 --> 00:05:40,770
+experiment is the combination
+of Dreamina Canvas and Codex.
+
+87
+00:05:41,300 --> 00:05:46,420
+We started with a simple idea, connected
+the creative workspace to an AI Agent, and
+
+88
+00:05:46,440 --> 00:05:50,350
+then used natural language instructions
+to build and organize our advertisement.
+
+89
+00:05:50,800 --> 00:05:55,080
+The biggest advantage is the way the Agent
+can interact with the canvas and help
+
+90
+00:05:55,100 --> 00:05:59,950
+manage the workflow without requiring
+us to manually perform every action.
+
+91
+00:06:00,500 --> 00:06:04,970
+Of course, the final quality still depends
+on your creative direction, references,
+
+92
+00:06:05,240 --> 00:06:08,750
+prompts, and the amount of
+refinement you put into the result.
+
+93
+00:06:09,340 --> 00:06:14,420
+But for creators, marketers and businesses
+that regularly need product videos and
+
+94
+00:06:14,440 --> 00:06:18,690
+advertising content, this kind of connected
+workflow is definitely interesting.
+
+95
+00:06:18,880 --> 00:06:22,270
+Got CapCut Pro? Dreamina has perks for you!
+
+96
+00:06:22,460 --> 00:06:27,910
+Just sign in to Dreamina to claim up to
+10 free Seedance 2.0 video generations.
+
+97
+00:06:28,320 --> 00:06:33,600
+And if you want even more creative
+possibilities, for just $5 more you can unlock 7
+
+98
+00:06:33,620 --> 00:06:37,150
+days of unlimited access
+to the Seedance 2.0 lineup.
+
+99
+00:06:37,380 --> 00:06:41,930
+And that's not all, there's even more to
+explore with Dreamina's Black Friday offers.
+
+100
+00:06:42,460 --> 00:06:46,740
+So make sure to check out all the available
+offers on Dreamina through the link in
+
+101
+00:06:46,760 --> 00:06:47,750
+my video description.
+
+102
+00:06:48,280 --> 00:06:51,820
+If you've been looking to experiment
+with AI video creation, create product
+
+103
+00:06:51,840 --> 00:06:56,650
+advertisements, or bring your creative ideas to
+life, this is definitely worth checking out.
+
+104
+00:06:57,160 --> 00:07:00,410
+Let me know in the comments what you
+would create with Dreamina Canvas.
+
+105
+00:07:00,680 --> 00:07:03,720
+Would you make a product advertisement,
+a short film, or something completely
+
+106
+00:07:03,740 --> 00:07:07,100
+different? Thanks for watching,
+and I'll see you in the next one.
+
