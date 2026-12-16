@@ -41,22 +41,26 @@ function tag(ctx, r, s, col, k) {
   withA(ctx, k, () => pill(ctx, r[0] + r[2] / 2, r[1] + r[3] + 44 + (1 - k) * 10, s, { size: 24, align: 'center', fill: '#ffffff', stroke: rgba(col, 0.6), dot: col, color: C.ink }));
 }
 
-function drawFix(ctx, t) {
-  bg(ctx, 208 + t);
-  kicker(ctx, 'Before & after', t, 0.05, { y: 108 });
+// layer: 'all' (composite), or 'bg' / 'panels' / 'notes' for the editable hand-off (transparent layers)
+function drawFix(ctx, t, layer = 'all') {
+  const L = n => layer === 'all' || layer === n;
+  if (L('bg')) bg(ctx, 208 + t);
+  if (layer === 'bg') { vignette(ctx); return; }
+  if (L('notes')) kicker(ctx, 'Before & after', t, 0.05, { y: 108 });
   const lk = A(t, 0, 0.7, E.expo), rk = A(t, 0.12, 0.7, E.expo);
   // panels
   withA(ctx, lk, () => {
     const r = [PL[0] - (1 - lk) * 120, PL[1], PL[2], PL[3]];
-    frameInto(ctx, 1, r[0], r[1], r[2], r[3], c => drawPromoBasic(c), { stroke: rgba(C.amber, 0.9) });
-    pill(ctx, r[0], r[1] - 40, 'ORIGINAL', { size: 22, fill: '#ffffff', dot: C.amber });
+    if (L('panels')) frameInto(ctx, 1, r[0], r[1], r[2], r[3], c => drawPromoBasic(c), { stroke: rgba(C.amber, 0.9) });
+    if (L('notes')) pill(ctx, r[0], r[1] - 40, 'ORIGINAL', { size: 22, fill: '#ffffff', dot: C.amber });
   });
   withA(ctx, rk, () => {
     const r = [PR[0] + (1 - rk) * 120, PR[1], PR[2], PR[3]];
     const e = ENDC.cache.get(endIdx(t));
-    panel(ctx, r, () => { if (e && e.img.complete && e.img.naturalWidth) ctx.drawImage(e.img, r[0], r[1], r[2], r[3]); }, rgba(C.lime, 0.95));
-    pill(ctx, r[0], r[1] - 40, 'FINAL', { size: 22, fill: '#ffffff', dot: C.lime });
+    if (L('panels')) panel(ctx, r, () => { if (e && e.img.complete && e.img.naturalWidth) ctx.drawImage(e.img, r[0], r[1], r[2], r[3]); }, rgba(C.lime, 0.95));
+    if (L('notes')) pill(ctx, r[0], r[1] - 40, 'FINAL', { size: 22, fill: '#ffffff', dot: C.lime });
   });
+  if (!L('notes')) return;
   const off = 1 - A(t, CAPTION_T - 0.4, 0.4);
   const k1 = win(t, CARD_T[0], CARD_T[1], 0.35, 0.25) * off, k2 = win(t, CARD_T[1], CARD_T[2], 0.35, 0.25) * off, k3 = A(t, CARD_T[2], 0.35) * off;
   // 1 hierarchy
@@ -92,5 +96,5 @@ function drawFix(ctx, t) {
   // closing line, as in the edit
   const ck = A(t, CAPTION_T, 0.5);
   withA(ctx, ck, () => pill(ctx, W / 2, 955, 'AI gives the first draft — you control the details', { size: 26, align: 'center', fill: rgba(C.lime, 0.1), stroke: rgba(C.lime, 0.5) }));
-  vignette(ctx);
+  if (layer === 'all') vignette(ctx);
 }
