@@ -1,0 +1,357 @@
+1
+00:00:15,000 --> 00:00:18,910
+Creating product advertisements usually
+involves a lot of different steps.
+
+2
+00:00:19,140 --> 00:00:22,860
+You need to research your market,
+understand your competitors, come up with
+
+3
+00:00:22,880 --> 00:00:27,630
+creative ideas, prepare product photos, and
+finally produce all the marketing materials.
+
+4
+00:00:28,340 --> 00:00:32,570
+And if you're running a small business or
+working alone, that can take a lot of time.
+
+5
+00:00:33,200 --> 00:00:37,320
+But what if you could connect an AI Agent
+to your creative tools and let it handle
+
+6
+00:00:37,340 --> 00:00:39,000
+most of this workflow for you?
+
+7
+00:00:39,020 --> 00:00:44,900
+Today, I'm testing Dreamina MCP-CLI to see
+how I can go from a simple product idea
+
+8
+00:00:44,920 --> 00:00:50,610
+to a complete collection of e-commerce advertising
+assets using one connected AI workflow.
+
+9
+00:00:51,300 --> 00:00:55,090
+Let me show you. The tool I'm
+using today is Dreamina CLI.
+
+10
+00:00:55,560 --> 00:01:00,260
+It allows you to connect Dreamina's creative
+capabilities directly to compatible AI
+
+11
+00:01:00,280 --> 00:01:03,510
+Agents, such as Claude Code or Codex.
+
+12
+00:01:04,120 --> 00:01:08,610
+The connection uses something called
+MCP or Model Context Protocol.
+
+13
+00:01:09,020 --> 00:01:13,740
+In simple terms, it acts as a bridge that
+allows an AI Agent to communicate with
+
+14
+00:01:13,760 --> 00:01:16,130
+external tools and use their capabilities.
+
+15
+00:01:16,820 --> 00:01:20,760
+Once Dreamina CLI is installed and
+connected, your Agent can do much more than
+
+16
+00:01:20,780 --> 00:01:22,230
+simply suggest ideas.
+
+17
+00:01:22,720 --> 00:01:26,860
+It can execute the marketing workflow,
+from planning the creative direction to
+
+18
+00:01:26,880 --> 00:01:30,070
+generating the actual
+assets through Dreamina.
+
+19
+00:01:30,280 --> 00:01:34,070
+And that's what makes this interesting
+for e-commerce content production.
+
+20
+00:01:34,480 --> 00:01:38,420
+For this demonstration, I'm going to use
+a real product and a few photos taken
+
+21
+00:01:38,440 --> 00:01:43,060
+directly with my phone. They're not
+professional studio photos, but that's fine.
+
+22
+00:01:43,080 --> 00:01:47,080
+The idea is to see how we can turn these
+basic images into something much more
+
+23
+00:01:47,100 --> 00:01:48,310
+suitable for marketing.
+
+24
+00:01:48,960 --> 00:01:52,900
+First, I'm asking my AI Agent to analyze
+the product and look at the competitive
+
+25
+00:01:52,920 --> 00:01:57,010
+landscape. Now the Agent starts
+developing the initial creative plan.
+
+26
+00:01:57,180 --> 00:02:01,260
+It looks at the product, considers how
+similar products are marketed and recommends
+
+27
+00:02:01,280 --> 00:02:03,150
+different advertising directions.
+
+28
+00:02:03,640 --> 00:02:08,200
+I can also interact with it, ask questions
+and provide additional information about
+
+29
+00:02:08,220 --> 00:02:12,260
+the type of campaign I want. For
+example, I might want a premium product
+
+30
+00:02:12,280 --> 00:02:17,930
+advertisement, a lifestyle-focused visual or
+something more attention-grabbing for social media.
+
+31
+00:02:18,420 --> 00:02:22,200
+Instead of deciding everything from scratch,
+I have an initial marketing direction
+
+32
+00:02:22,220 --> 00:02:27,090
+to work with. Now that we have the creative
+plan, let's move on to production.
+
+33
+00:02:27,820 --> 00:02:31,860
+I'm going to ask the Agent to use
+Dreamina to improve the original product
+
+34
+00:02:31,880 --> 00:02:36,520
+photography and generate multiple advertising
+creatives based on the ideas we just
+
+35
+00:02:36,540 --> 00:02:40,400
+developed. What's happening now is that
+the Agent prepares the instructions and
+
+36
+00:02:40,420 --> 00:02:43,190
+uses Dreamina CLI to execute them.
+
+37
+00:02:43,520 --> 00:02:47,260
+I can see the conversation on one side
+and the creative generation happening in
+
+38
+00:02:47,280 --> 00:02:51,260
+Dreamina Canvas on the other. If I don't
+like the first direction, I can ask for
+
+39
+00:02:51,280 --> 00:02:53,490
+adjustments or request additional elements.
+
+40
+00:02:54,000 --> 00:02:57,840
+For example, I can ask for a different
+composition, a different visual atmosphere
+
+41
+00:02:57,860 --> 00:03:00,530
+or a more specific advertising style.
+
+42
+00:03:00,800 --> 00:03:04,900
+Once the creative direction is ready,
+Dreamina generates the assets and here are
+
+43
+00:03:04,920 --> 00:03:09,180
+the results. We started with simple
+photos and now we have a collection of
+
+44
+00:03:09,200 --> 00:03:12,050
+advertising visuals with
+different creative approaches.
+
+45
+00:03:12,280 --> 00:03:16,600
+The important thing is that we're not
+generating one image at a time and repeating
+
+46
+00:03:16,620 --> 00:03:21,740
+the entire process manually. We're using
+the Agent to coordinate the workflow and
+
+47
+00:03:21,760 --> 00:03:25,150
+produce multiple assets based
+on the same marketing strategy.
+
+48
+00:03:25,500 --> 00:03:30,300
+So what did that actually take? One person and
+one agent produced six creatives,
+
+49
+00:03:30,500 --> 00:03:35,200
+four concepts and three formats in about 20
+minutes. That's the work of a photographer,
+
+50
+00:03:35,600 --> 00:03:40,600
+a designer and a strategist. Weeks of prep and
+thousands of dollars in production costs
+
+51
+00:03:40,600 --> 00:03:42,500
+replaced by one system.
+
+52
+00:03:43,000 --> 00:03:46,970
+There's another advantage here that I think
+is especially useful for online stores.
+
+53
+00:03:47,480 --> 00:03:48,790
+Workflow reusability.
+
+54
+00:03:49,320 --> 00:03:53,370
+Imagine that you manage an e-commerce
+store with 20 or 30 different products.
+
+55
+00:03:53,740 --> 00:03:57,340
+You don't want to start the entire marketing
+process again every time you launch
+
+56
+00:03:57,360 --> 00:04:02,340
+something new. With context memory and
+reusable workflows, you can build on the
+
+57
+00:04:02,360 --> 00:04:05,370
+creative instructions and decisions
+you've already established.
+
+58
+00:04:05,800 --> 00:04:09,760
+You can simply introduce another product,
+make a few adjustments to your prompts
+
+59
+00:04:09,780 --> 00:04:12,350
+and ask the Agent to
+follow the same workflow.
+
+60
+00:04:13,020 --> 00:04:17,480
+You can also adapt the outputs for
+different languages, product variations and
+
+61
+00:04:17,500 --> 00:04:21,920
+aspect ratios. This is particularly
+useful when you need to produce marketing
+
+62
+00:04:21,940 --> 00:04:25,390
+content regularly without
+having a large team behind you.
+
+63
+00:04:25,720 --> 00:04:27,970
+So, that's the complete workflow.
+
+64
+00:04:28,620 --> 00:04:31,030
+We started with a few basic product photos.
+
+65
+00:04:31,140 --> 00:04:35,400
+Use an AI Agent to analyze the product
+and plan the advertising concepts and then
+
+66
+00:04:35,420 --> 00:04:39,150
+connected it to Dreamina to generate
+marketing assets in batches.
+
+67
+00:04:39,680 --> 00:04:43,230
+What I like about this approach is that
+the different stages are connected.
+
+68
+00:04:43,640 --> 00:04:49,000
+The AI Agent handles the planning and
+execution while Dreamina MCP-CLI gives it
+
+69
+00:04:49,020 --> 00:04:52,970
+access to the creative tools needed to
+produce the final marketing materials.
+
+70
+00:04:53,140 --> 00:04:57,500
+For anyone running an online store or
+managing marketing independently, this can
+
+71
+00:04:57,520 --> 00:05:00,570
+make repetitive content
+production much more efficient.
+
+72
+00:05:01,500 --> 00:05:06,600
+Use Claude Code or Codex to access top AI
+video models like Wan,
+
+73
+00:05:06,600 --> 00:05:13,600
+PixVerse and Seedance 2.5 through Dreamina
+MCP-CLI and generate your own e-commerce ads.
+
+74
+00:05:14,100 --> 00:05:20,400
+Right now, you can try Seedance 2.5 for just
+$4.90 for the first month. Link in the
+description!
